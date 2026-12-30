@@ -1,0 +1,8 @@
+/build/
+/node_modules/
+/tests/*.png
+*.tgz
+*.tmp
+.env*
+.DS_Store
+page-example.json

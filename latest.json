@@ -1,0 +1,16 @@
+{
+  "id": "game.room",
+  "name": "Card Games",
+  "version": "1.2.0",
+  "description": "A table for two or a game for one. Texas Hold'em, Blackjack, Go Fish, Gin Rummy and Klondike.",
+  "url": "https://raw.githubusercontent.com/mrjeeves/CardGames/v1.2.0/CardGames.amsapp",
+  "bytes": 367379,
+  "sha256": "cbfb9246447d51cdf08beb5ef4dbf56e80b01182d41e32c9e19a4f604922b3f9",
+  "icon": "https://raw.githubusercontent.com/mrjeeves/CardGames/v1.2.0/icon.png",
+  "multiplayer": true,
+  "players": 2,
+  "dropIn": true,
+  "release": "https://github.com/mrjeeves/CardGames/releases/tag/v1.2.0",
+  "download": "https://github.com/mrjeeves/CardGames/releases/download/v1.2.0/CardGames.amsapp",
+  "offline": "https://github.com/mrjeeves/CardGames/releases/download/v1.2.0/CardGames.html"
+}

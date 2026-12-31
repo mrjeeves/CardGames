@@ -55,7 +55,7 @@ const loader=read('bundle-loader.js');
       f.srcdoc=doc;document.body.append(f);
     },{i,doc,html});
     await p.waitForFunction(i=>results[i].ready&&results[i].rememberRoom,i);
-    await frame(i).locator('main button').first().waitFor();
+    await frame(i).locator('main button:visible,#leave-spider:visible').first().waitFor();
   }
   const checkpoint=async i=>{
     await p.evaluate(i=>emit(i,'checkpoint','take-control'),i);
@@ -73,7 +73,18 @@ const loader=read('bundle-loader.js');
   const solo=await checkpoint(0);
   await boot(0,solo,true);
   await frame(0).locator('main.patience').waitFor();
-  await tap(0,'home');await connect(true);
+  await tap(0,'home');
+  await tap(0,'pick-spider');await tap(0,'start');
+  await frame(0).locator('#deal').tap();
+  await frame(0).locator('#moves:text-is("1")').waitFor();
+  const spider=await checkpoint(0);
+  assert.equal(readSave(spider,'gr1.active'),'spider');
+  assert.equal(readSave(spider,'gr1.spider').state.stock.length,40);
+  assert.deepEqual(readSave(spider,'gr1.klondike'),readSave(solo,'gr1.klondike'));
+  await boot(0,spider,true);
+  await frame(0).locator('#moves:text-is("1")').waitFor();
+  await frame(0).locator('#leave-spider').tap();
+  await connect(true);
   await frame(0).locator('.online').waitFor();
   await tap(0,'pick-holdem');await tap(0,'friend');await tap(1,'join');
   for(const i of [0,1])await frame(i).locator('.play.holdem').waitFor();
@@ -98,7 +109,7 @@ const loader=read('bundle-loader.js');
   await boot(1);await connect(true);
   await frame(0).getByText('Reconnecting…').waitFor();
   assert.equal(await frame(1).locator('.play').count(),0);
-  console.log('Klondike, dealer and guest handoff, hidden cards and replacement peer passed');
+  console.log('Spider, Klondike, dealer and guest handoff, hidden cards and replacement peer passed');
   assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

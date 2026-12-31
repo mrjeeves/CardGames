@@ -5,6 +5,7 @@ const G=Games,K=Solo,{names}=G,{ranks,rank,suit}=Cards;
 const art=Illustrations.art;
 const symbols=['♠','♥','♣','♦'];
 const icons={
+ style:'<rect x="7" y="3" width="13" height="17" rx="2"/><path d="M4 6 2 19q0 2 2 2l9 1M13.5 7l3 4.5-3 4.5-3-4.5z"/>',
  left:'<path d="M20 12H4m7-7-7 7 7 7"/>',
  right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
  sound:'<path d="M4 9h3l5-4v14l-5-4H4zM16 8q4 4 0 8M19 5q7 7 0 14"/>',
@@ -37,8 +38,11 @@ function tick(win=false){
  }catch{}
 }
 function toast(t){clearTimeout(notice);$('#toast').textContent=t;$('#toast').classList.add('visible');notice=setTimeout(()=>$('#toast').classList.remove('visible'),2400)}
-const tag={holdem:'Heads-up poker',blackjack:'Beat the dealer',fish:'Collect sets of four',gin:'Build sets and runs',klondike:'Classic solitaire'};
+const tag={holdem:'Heads-up poker',blackjack:'Beat the dealer',fish:'Collect sets of four',gin:'Build sets and runs',klondike:'Classic solitaire',spider:'1, 2 or 4 suits'};
 const rules={
+ spider:['Build eight runs from king down to ace, each in a single suit. A full run clears itself. Uncover all the cards to win.',
+ 'Place a card on the next higher rank of any suit. Only a descending sequence of one suit moves together. Tap the first card to move it or drag the sequence. Any card or movable sequence can fill an empty column.',
+ 'Fill all empty columns before dealing a new row. Try one suit on Easy with Winnable only. Use Hint or Undo as often as you like. Restart replays the same shuffle.'],
  holdem:['Win the pot by making the best five-card hand or getting your opponent to fold. You each start with 500 play chips.','The button pays 5, the other seat pays 10. Use your two cards and the five shared cards. Bet before the flop and after the flop, turn and river. Check to pass when nothing is owed. Call to match, raise to increase, or fold to concede.','Strongest first · straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. Ties split the pot. Bets are capped at the smaller stack.'],
  blackjack:['Get closer to 21 than the dealer without going over. With a friend you each play against the same dealer.','Cards count at face value. Jacks, Queens and Kings are 10. An Ace counts as 1 or 11. Hit takes a card. Stand keeps your total. Double on your first two cards to double your bet and take exactly one more.','The dealer stands on all 17s. Blackjack pays 3 to 2, other wins pay even money and ties return the bet. No splitting or insurance. Play chips only.'],
  fish:['Collect more books than your opponent. A book is all four cards of one rank.','Tap a card in your hand to ask for all cards of that rank. If you get any, ask again. Otherwise you draw a card. Draw the rank you asked for and you keep your turn.','Books are set aside automatically. Empty hands refill while there are cards left. After all 13 books, the player with the most books wins.'],
@@ -51,7 +55,7 @@ const linked=tableLink(window.ams,{
  status(){if(mode==='link')draw();else if(screen==='lobby'){lobby();if(modal==='friends')friends(kind)}},
  offer(g){clearTimeout(timer);kindOffer=g;popup('invite','Join a friend?',art(g)+'<p>Your friend is inviting you to play '+names[g]+'.</p><div class="actions">'+btn('decline','Decline')+btn('join','Join table','gold')+'</div>')},
  ended(msg){close();if(mode==='link')home();else{draw();schedule()}toast(msg)},
- play(s,p){if(!['lesson','reference'].includes(modal))close();clearTimeout(timer);seat=p;table=s;mode='link';save('active',null);screen='table';kind=s.g;selected=null;draw();if(s.phase==='over')tick(true)},
+ play(s,p){if(!['lesson','reference','style'].includes(modal))close();clearTimeout(timer);seat=p;table=s;mode='link';save('active',null);screen='table';kind=s.g;selected=null;draw();if(s.phase==='over')tick(true)},
  error:toast
 });
 let kindOffer='';
@@ -68,40 +72,46 @@ function dismiss(){
 dlg.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dismiss()});
 const sound=()=>ib('sound',muted?'mute':'sound',muted?'Turn sound on':'Mute sound');
+const styleButton=()=>ib('style','style','Cards & table');
+const spiderTable=createSpiderTable({
+ back:home, muted:()=>muted, setMuted:value=>{muted=value;save('mute',value)},
+ afterStyle(){if(modal==='style'){modal='';schedule()}}
+});
 const badge=()=>btn('together',icon('people')+'<span>'+(linked.ready()?'Friend connected':'Play together')+'</span>','together'+(linked.ready()?' online':''));
 function lobby(){
  app.className='lobby';
- app.innerHTML='<header><div>'+sound()+ib('help','help','How to play')+'</div><div class="brand"><div class="crest"><i></i>'+Art.pip(0)+'<i></i></div><h1>Card Games</h1></div>'+badge()+'</header>'+
+ app.innerHTML='<header><div>'+styleButton()+sound()+ib('help','help','How to play')+'</div><div class="brand"><div class="crest"><i></i>'+Art.pip(0)+'<i></i></div><h1>Card Games</h1></div>'+badge()+'</header>'+
  '<div id="shelf">'+G.games.map((g,i)=>{
   const resume=read(g);
-  return '<button class="tile '+g+(i<2?' major':'')+'" data-act="pick-'+g+'"><span class="rim"></span>'+art(g)+
+  return '<button class="tile '+g+'" data-act="pick-'+g+'"><span class="rim"></span>'+art(g)+
     '<span class="tileText"><strong>'+names[g]+'</strong><span>'+(resume?'Resume game':tag[g])+'</span></span>'+icon('right')+'</button>';
  }).join('')+'</div><div class="flourish">'+[0,1,2,3].map(s=>Art.pip(s)).join('')+'</div>';
 }
 function head(extra=''){
- return '<header class="bar">'+btn('home',icon('left')+'<span>Back</span>','backBtn')+'<h1>'+names[kind]+'</h1><div>'+extra+sound()+ib('help','help','How to play')+'</div></header>';
+ return '<header class="bar">'+btn('home',icon('left')+'<span>Back</span>','backBtn')+'<h1>'+names[kind]+'</h1><div>'+extra+styleButton()+sound()+ib('help','help','How to play')+'</div></header>';
 }
 function home(){
+ app.hidden=false;
  save('active',null);
  if(mode==='link')linked.leave();
  clearTimeout(timer);auto=false;close();table=null;kind=mode='';seat=0;selected=marked=null;screen='lobby';previous=[];next=[];lobby();
 }
 function pick(g){
  kind=g;
- const solitaire=g==='klondike',resume=read(g);
+ const solitaire=g==='klondike'||g==='spider',resume=read(g);
  const bot=g==='blackjack'?'Play the dealer':solitaire?'Start game':'Play computer';
  popup('pick',names[g],art(g)+'<div class="options">'+(resume?btn('resume','Resume game','gold'):'')+btn('start',resume?'New '+(solitaire?'deal':'solo game'):bot,resume?'':'gold')+
  (!solitaire?btn('friend',icon('people')+(linked.ready()?'Invite friend':'Play with a friend')):'')+btn('rules','How to play','text')+'</div>');
 }
 function friends(g){
  if(linked.ready()){
-   if(g&&g!=='klondike'){
+   if(G.games.slice(0,4).includes(g)){
      linked.invite(g);popup('waiting','Invitation sent',art(g)+'<p>Waiting for your friend to join '+names[g]+'.</p>'+btn('close','Cancel'));return;
    }
    popup('friends','Friend connected','<p>Choose a game to invite your friend.</p><div class="options">'+G.games.slice(0,4).map(k=>btn('invite-'+k,names[k])).join('')+'</div>');return;
  }
  const directions=window.ams?'<p>Open <b>Play together</b> in AMS and choose a friend. Or host a room and share the number privately.</p><p>Once connected, choose a game and tap <b>Invite friend</b>. Your friend can then join the table.</p><p>Use the same version on both devices. For a numbered room, use Back in AMS to save before switching devices.</p>':
- '<p>For multiplayer, open <b>Card Games</b> in AllMyStuff on both devices. Use <b>Play together</b> to connect with a friend.</p><p>This offline copy includes all five games for solo play.</p>';
+ '<p>For multiplayer, open <b>Card Games</b> in AllMyStuff on both devices. Use <b>Play together</b> to connect with a friend.</p><p>This offline copy includes all six games for solo play.</p>';
  popup('friends','Play together',directions+btn('close','Got it','gold'));
 }
 function help(){
@@ -109,6 +119,10 @@ function help(){
  showLesson(0);
 }
 function begin(resume){
+ if(kind==='spider'){
+   close();clearTimeout(timer);mode=screen='spider';app.hidden=true;
+   save('active',kind);spiderTable.enter(!resume);return;
+ }
  close();clearTimeout(timer);seat=0;mode='solo';selected=marked=null;screen=kind==='klondike'?'solo':'table';
  table=(resume&&read(kind))||(screen==='solo'?K.start():G.deal(kind,null,true));previous=[];next=[];changed();
 }
@@ -214,4 +228,4 @@ function tableView(){
    for(const el of app.querySelectorAll('.card:not(.covered)'))if(!last.has(el.getAttribute('aria-label')))el.animate([{transform:'translate(0,-12px) rotateY(80deg) rotate(-3deg)',opacity:.2},{transform:'none',opacity:1}],{duration:225,easing:'ease-out'});
  }
 }
-function draw(){if(screen==='lobby')lobby();else if(screen==='solo')soloView();else tableView()}
+function draw(){if(screen==='lobby')lobby();else if(screen==='solo')soloView();else if(screen==='table')tableView()}

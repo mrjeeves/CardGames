@@ -105,6 +105,7 @@ function stake(){
  $('input').oninput=e=>$('output').textContent=e.target.value;
 }
 document.addEventListener('click',e=>{
+ if(screen==='spider'||e.target.id==='spider-table')return;
  if(e.detail&&ignore){ignore=false;return}
  const b=e.target.closest('[data-act]'),act=b?.dataset.act;
  if(!b){
@@ -118,6 +119,7 @@ document.addEventListener('click',e=>{
  if(act!=='sound')tick();
  const [op,v]=act.split('-');
  switch(op){
+  case 'style':clearTimeout(timer);modal='style';spiderTable.customize();break;
   case 'sound':muted=!muted;save('mute',muted);tick();b.outerHTML=sound();break;
   case 'home':if(mode==='link'&&table?.phase!=='over')popup('leave','Leave the table?','<p>This ends the hand for both players.</p><div class="actions">'+btn('close','Stay')+btn('leave','Leave','gold')+'</div>');else home();break;
   case 'leave':home();break;
@@ -158,6 +160,7 @@ if(api){
  api.rememberRoom?.();
  try{api.on('session',linked.session)}catch{/* Older AMS. */}
  try{api.on('checkpoint',()=>{
+   if(screen==='spider')spiderTable.checkpoint();
    if(mode==='link')linked.checkpoint(true);
    if(mode==='solo'&&read('active')===kind)localStorage.setItem('gr1.'+kind,JSON.stringify(table));
  })}catch{/* Older AMS. */}

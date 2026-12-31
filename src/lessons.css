@@ -11,6 +11,7 @@ dialog.lesson{width:min(94vw,880px);max-width:96vw;background:linear-gradient(15
 .diagram.fish{--tone:#297b88;--shade:#073349}
 .diagram.gin{--tone:#835884;--shade:#412e50}
 .diagram.klondike{--tone:#3b6283;--shade:#192c4c}
+.diagram.spider{--tone:#a86d36;--shade:#61351e}
 .diagram:before{position:absolute;content:"";inset:0;z-index:-1;background:url(assets/felt.png);mix-blend-mode:soft-light;opacity:.38}
 .diagram .rim{inset:10px;border-color:#ffe3a54d}
 .diagram .rim:before,.diagram .rim:after{font-size:18px}
@@ -137,6 +138,7 @@ dialog.lesson{width:min(94vw,880px);max-width:96vw;background:linear-gradient(15
  .lesson .progress{margin:0 0 3px}
  .lesson .progress button{min-height:27px}
  .lesson .diagram{height:33.7dvh}
+ .diagram.spider .spread.column{--w:min(22cqw,9dvh)}
  .explain h3{font-size:23px}
 }
 @media(prefers-reduced-motion:reduce){.lesson .demo,.explain{animation:none}}

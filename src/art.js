@@ -91,8 +91,8 @@ const Art = (() => {
     <path d="${jackPath}"/>
     <path d="M20 0H76V17H61V69C61 89 49 100 30 100C11 100 0 89 0 69H19C19 78 23 83 30 83C38 83 42 78 42 69V17H20Z"/>
   </svg>`;
-  function face(card,count) {
-    const r=Cards.rank(card), s=Cards.suit(card,count);
+  function face(card,count=4) {
+    const r=Cards.rank(card), s=Cards.suit(card)%count;
     const index = '<b>'+(r===11?jackMark:Cards.ranks[r-1])+'</b>'+pip(s);
     const body = r>10 ? court(r,s) : r===1 ? ace(s) :
       '<div class="pips">'+layouts[r].map(([x,y]) => `<span style="left:${x}%;top:${y}%" class="${y>50?'reverse':''}">${pip(s)}</span>`).join('')+'</div>';

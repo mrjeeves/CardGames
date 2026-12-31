@@ -10,7 +10,7 @@ const url=require('url').pathToFileURL(require('path').resolve('build/Card Games
  await p.goto(url);await p.evaluate(()=>document.fonts.ready);
  for(const [width,height] of [[844,390],[390,844],[568,320],[1366,768],[320,568],[720,580]]){
    await p.setViewportSize({width,height});
-   for(const g of ['gin','holdem','blackjack','fish','klondike']){
+   for(const g of ['gin','holdem','blackjack','fish','klondike','spider']){
     if(g==='gin'){await tap('help');if(width===390)await snap('guide');await tap('learn-gin')}
     else{await tap('pick-'+g);await tap('rules')}
     for(let n=0;n<4;n++){
@@ -27,7 +27,7 @@ const url=require('url').pathToFileURL(require('path').resolve('build/Card Games
      if(issue)console.log(prefix,result);
      if(issue||[844,390].includes(width)||width===1366&&n===0)await snap(prefix);
      if(n===0){
-       await tap('reference');if(g==='holdem'&&width===390){await p.locator('dialog').evaluate(el=>el.scrollTop=el.scrollHeight);await snap('chart')}
+       await tap('reference');if(g==='holdem'&&width===390){await p.locator('dialog[open]').evaluate(el=>el.scrollTop=el.scrollHeight);await snap('chart')}
        await tap('step-0');
      }
      if(n<3)await p.locator('.lessonNav .gold').tap();
@@ -37,7 +37,7 @@ const url=require('url').pathToFileURL(require('path').resolve('build/Card Games
      }
     }
    }
-   console.log(width,'20 diagrams checked');
+   console.log(width,'24 diagrams checked');
  }
  await tap('pick-holdem');await tap('start');await tap('help');await p.keyboard.press('ArrowRight');await tap('reference');await tap('step-1');await tap('close');await tap('fold');
  assert.deepEqual(errors,[]);

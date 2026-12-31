@@ -1,9 +1,11 @@
-## Card Games 1.2.0
+## Card Games 1.3.0
 
-Game Room is now **Card Games**. Update your existing installation to keep its saves.
+**Spider Solitaire** joins the collection as the sixth solo game. Choose a winnable deal, play with one, two or four suits, and use hints, undo and redo. The new illustrated lesson shows when a stack can move. Clear all eight runs to see the card cascade, then tap to skip or replay it.
 
-- Play four live card games with a friend or five solo games offline.
-- Use AMS handoff to switch devices and return to your table. Numbered rooms support a rejoin prompt while your partner stays connected.
-- Keep each player's view separate during reconnects.
+Tap the cards icon on the home screen or the gear in Spider to personalize all six games.
 
-Open **CardGames.amsapp** in AllMyStuff for multiplayer or download **CardGames.html** for offline play. Use the same game version on each device. Keep progress sync enabled on both devices for handoff.
+- Choose from 12 embroidered backs, including the sewing machine, and 12 classic designs.
+- Pick one of eight quilted tables, green or blue felt, or each game’s original colors.
+- Turn on quilted ivory card faces whenever you like. Plain faces remain the default.
+
+Update your existing Card Games installation to keep your saves. Spider has its own save slot here, separate from Klondike and from the standalone Spider app. Use **CardGames.amsapp** for AMS multiplayer and handoff or **CardGames.html** for offline solo play.

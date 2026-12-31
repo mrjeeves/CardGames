@@ -1,0 +1,33 @@
+:is(html,.stage)[data-theme=blue],:is(html,.stage)[data-theme=quilt]{--light:#2c607e;--mid:#1a3f5c;--edge:#10273d;--deep:#0d2034;--secondary:#c3d7e4}
+/* Share the actual textile and its crop with the table picker. */
+[data-quilt]{--crop:center}
+[data-quilt=web]{--cloth:url("assets/web-quilt.webp");--crop:32% 44%}
+[data-quilt=rose]{--cloth:url("assets/cloth-rose.webp")}
+[data-quilt=sage]{--cloth:url("assets/cloth-sage.webp")}
+[data-quilt=lavender]{--cloth:url("assets/cloth-lavender.webp")}
+[data-quilt=indigo]{--cloth:url("assets/cloth-indigo.webp");--crop:50% 30%}
+[data-quilt=honey]{--cloth:url("assets/cloth-honey.webp")}
+[data-quilt=teal]{--cloth:url("assets/cloth-teal.webp")}
+[data-quilt=dahlia]{--cloth:url("assets/cloth-dahlia.webp");--crop:50% 37%}
+:is(html,.stage)[data-quilt=rose]{--light:#793c50;--mid:#57293b;--edge:#381625;--deep:#2a1421;--secondary:#f5dbe1;--cloth-opacity:.46}
+:is(html,.stage)[data-quilt=sage]{--light:#375343;--mid:#233e34;--edge:#172e23;--deep:#14261f;--secondary:#dfecdc;--cloth-opacity:.54}
+:is(html,.stage)[data-quilt=lavender]{--light:#594572;--mid:#403059;--edge:#271c40;--deep:#201936;--secondary:#e6def6;--cloth-opacity:.48}
+:is(html,.stage)[data-quilt=indigo]{--light:#435582;--mid:#253860;--edge:#172441;--deep:#101b36;--secondary:#dae3ff;--cloth-opacity:.49}
+:is(html,.stage)[data-quilt=honey]{--light:#6f431e;--mid:#4a2a16;--edge:#311e14;--deep:#27180d;--secondary:#ffebd2;--cloth-opacity:.46}
+:is(html,.stage)[data-quilt=teal]{--light:#236268;--mid:#104345;--edge:#0a3037;--deep:#07242b;--secondary:#cbefef}
+:is(html,.stage)[data-quilt=dahlia]{--light:#81394c;--mid:#5e263d;--edge:#3e162a;--deep:#351327;--secondary:#f6dfe5}
+:is(html,.stage){--royal:url("assets/back.svg")}
+.quilted-faces .face::before{
+  content:"";position:absolute;inset:1px;border-radius:inherit;
+  background:linear-gradient(#fffdf5aa,transparent 30% 70%,#fffdf5aa),url("assets/cloth-ivory.webp") center/cover;
+  opacity:.67
+}
+.quilted-faces .face::after{
+  content:"";position:absolute;inset:2.2% 3%;border:1px dashed #93693747;border-radius:calc(var(--round,calc(var(--w)*.085))*.65)
+}
+/* A single piece of fabric, shaded behind the controls. */
+.stage[data-theme=quilt] #game::before,html[data-theme=quilt] body::after, .stage[data-theme=quilt] .preview::before{
+  background:linear-gradient(180deg,#09101e42,transparent 35%,#09111e21 71%,#09111eae),
+    var(--cloth) var(--crop,center) / cover no-repeat;
+  opacity:var(--cloth-opacity,.64);mix-blend-mode:normal
+}

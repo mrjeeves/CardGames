@@ -16,6 +16,17 @@ const arrow=()=>'<span class="direction">'+icon('right')+'</span>';
 const showCards=(title,hand,cl='')=>group(title,spread(hand,cl));
 const chipArt=(n,col)=>'<svg viewBox="0 0 58 60" class="demoCoins" aria-hidden="true">'+Illustrations.chips(29,49,n,col)+'</svg>';
 const lessons={
+ spider:[
+  ['Build down by one','Put a seven on an eight, even if the suits differ. Moving the seven uncovers the card beneath it.',
+   ()=>band(showCards('Move','7S'),arrow(),showCards('Onto an eight','8H !7S','column'))],
+  ['Move a whole run','Cards in descending order move together when they share a suit. Drag the eight to move both cards, or tap to auto-move.',
+   ()=>band(showCards('Move both','8S 7S','column'),arrow(),showCards('Onto a nine','9S !8S !7S','column'))],
+  ['Clear eight runs','Build from king down to ace in one suit. A complete run leaves the table automatically. Fill every empty column before dealing another row.',
+   ()=>band(showCards('Start','KS QS JS','column'),arrow(),showCards('Finish','3S 2S !AS','column'))+flag('One suit')],
+  ['Which pair can move?','Both pairs count down by one. Which pair can you move together onto a nine?',
+   ()=>band(showCards('Pair A','8S 7H','column'),showCards('Pair B','8H 7H','column')),
+   [['Pair A','Pair B'],1,'Both hearts move together. You can build across suits, but the spade and heart must move separately.']]
+ ],
  holdem:[
   ['Find your best five','Pick the best five of the seven cards. Here the ten through ace of hearts make a royal flush.',
    ()=>showCards('Your cards','*AH *KH')+showCards('Shared cards','*QH *JH *10H ~7C ~2D')],

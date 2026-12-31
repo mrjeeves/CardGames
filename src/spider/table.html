@@ -1,0 +1,59 @@
+<div class="stage">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 6.5v6l4 2"/></symbol>
+    <symbol id="i-moves" viewBox="0 0 24 24"><path d="m6 18-2.8-.8A2 2 0 0 1 2 14.7L5.5 3.8a2 2 0 0 1 2.6-1.3L18 5.8"/><rect x="9" y="7" width="12" height="15" rx="2.3"/><path d="m15 12-1.7 2.5L15 17l1.7-2.5Z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0V3ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5M12 15v2.5q0 3-4 3V21h8v-.5q-4 0-4-3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.7 2.2h4.6l.6 2.8 1.8 1 2.8-.8 2.3 4-2.2 2v1.9l2.2 1.8-2.3 4-2.8-.8-1.8 1-.6 2.7H9.7l-.6-2.7-1.8-1-2.8.8-2.3-4 2.2-1.8v-2L2.2 9.2l2.3-4 2.8.8 1.8-1Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2m0 3.1v.1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 9h11a7 7 0 0 1 7 7v3M8.5 3.5 3 9l5.5 5.5"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 9H10a7 7 0 0 0-7 7v3m12.5-15.5L21 9l-5.5 5.5"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 16c0-3-4-3.8-4-8a7 7 0 0 1 14 0c0 4.2-4 5-4 8H9Zm.5 3h5M11 22h2"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  </svg>
+  <main hidden id="game" aria-label="Spider Solitaire">
+    <header>
+      <div class="bar">
+        <h1><button id="leave-spider" class="round" title="Back to Card Games" aria-label="Back to Card Games"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span>Spider <span class="long-title">Solitaire</span></span></h1>
+        <div class="stats">
+          <div class="stat"><svg class="icon"><use href="#i-clock"/></svg><div><span>Time</span><b id="time">00:00</b></div></div>
+          <div class="stat"><svg class="icon"><use href="#i-moves"/></svg><div><span>Moves</span><b id="moves">0</b></div></div>
+          <div class="stat"><svg class="icon"><use href="#i-cup"/></svg><div><span>Score</span><b id="score">500</b></div></div>
+        </div>
+        <div class="menu">
+          <button class="round" id="help" aria-label="How to play" title="How to play"><svg class="icon"><use href="#i-help"/></svg></button>
+          <button class="round" id="settings" aria-label="Settings" title="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+          <button class="gold" id="new" aria-label="New game"><svg class="icon"><use href="#i-plus"/></svg><span>New Game</span></button>
+        </div>
+      </div>
+    </header>
+    <div class="table">
+      <div id="board" role="group" aria-label="Playing cards" aria-describedby="keys"></div>
+      <footer>
+        <button id="deal" aria-label="Deal a row" title="Deal a row (D)">
+          <span class="stock"></span>
+          <span class="deal-label">Deal <span id="remaining">5 left</span></span>
+        </button>
+        <div class="tools">
+          <button id="undo" title="Undo (Z)" aria-label="Undo" disabled><svg class="icon"><use href="#i-undo"/></svg><span>Undo</span></button>
+          <button id="hint" title="Hint (H)" aria-label="Hint"><svg class="icon"><use href="#i-hint"/></svg><span>Hint</span></button>
+          <button id="redo" title="Redo (Y)" aria-label="Redo" disabled><svg class="icon"><use href="#i-redo"/></svg><span>Redo</span></button>
+        </div>
+        <div id="runs">
+          <div class="run-label"><span>Completed</span><b id="count">0 / 8</b></div>
+          <div id="slots"></div>
+        </div>
+      </footer>
+    </div>
+    <p id="keys" class="sr">Use the arrow keys to browse cards, Enter to move, or Space to pick up and place. Escape cancels.</p>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <svg id="guide" aria-hidden="true"></svg>
+    <div class="sr" id="announce" aria-live="polite"></div>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <button id="close" class="round" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    <section id="panel"></section>
+  </dialog>
+  </div>

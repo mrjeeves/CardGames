@@ -10,6 +10,7 @@ Run the browser checks with Chrome installed and Playwright available to Node. T
 node build.cjs
 node tests/logic.cjs
 node tests/offline.cjs
+node tests/spider.cjs
 node tests/lessons.cjs
 node tests/screens.cjs
 node tests/ams.cjs
@@ -23,10 +24,10 @@ The QR test pairs two local browser profiles over WebRTC. The handoff test runs 
 Increase the version in manifest.json. Keep `game.room` for save continuity. Substitute the new version below and use a fresh file in build/.
 
 ```sh
-allmystuff apps pack manifest.json --html "build/Card Games.html" --icon "build/Card Games.png" --out build/CardGames-1.2.0.amsapp --dry-run
-allmystuff apps pack manifest.json --html "build/Card Games.html" --icon "build/Card Games.png" --out build/CardGames-1.2.0.amsapp
-allmystuff apps validate build/CardGames-1.2.0.amsapp
-node prepare.mjs build/CardGames-1.2.0.amsapp
+allmystuff apps pack manifest.json --html "build/Card Games.html" --icon "build/Card Games.png" --out build/CardGames-1.3.0.amsapp --dry-run
+allmystuff apps pack manifest.json --html "build/Card Games.html" --icon "build/Card Games.png" --out build/CardGames-1.3.0.amsapp
+allmystuff apps validate build/CardGames-1.3.0.amsapp
+node prepare.mjs build/CardGames-1.3.0.amsapp
 node prepare.mjs --check
 allmystuff apps update game.room --file CardGames.amsapp --dry-run
 ```

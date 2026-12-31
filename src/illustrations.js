@@ -1,4 +1,4 @@
-// Small etched illustrations for the five tables, drawn in a common 240 × 150 frame.
+// Small etched illustrations for the six tables, drawn in a common 240 × 150 frame.
 const Illustrations=(()=>{
  const gold='#efcb82',ivory='#fff5d8',red='#c53340',ink='#112a37';
  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -23,6 +23,14 @@ const Illustrations=(()=>{
    <circle r="15" fill="none" stroke="${gold}" stroke-width="1.5"/>${star(0,0,12)}</g></g>`;
  }
  const pictures={
+  spider:()=>`<g stroke="#f6d68b" stroke-width="1.1" fill="none" opacity=".62">
+    ${repeat(12,i=>'<path d="M120 76V8" transform="rotate('+i*30+' 120 76)"/>')}
+    ${[32,48,65].map(r=>repeat(12,i=>'<path transform="translate(120 76) rotate('+i*30+') scale('+r/100+')" d="M0 -100Q19 -80 50 -86.6" stroke-width="2"/>')).join('')}
+    </g>${card(72,83,-19,0,'K')}${card(168,83,19,0,'J')}
+    <rect x="81" y="17" width="78" height="112" rx="8" fill="#112031" stroke="#ffe2a6" stroke-width="2"/>
+    <rect x="86" y="22" width="68" height="102" rx="5" fill="none" stroke="#e9c378"/>
+    <image href="assets/spider.svg" x="88" y="40" width="64" height="64"/>
+    ${star(120,31,6)}${star(120,115,6)}`,
   holdem:()=>card(90,73,-18,1,'K')+card(141,69,11,0,'A')+chips(65,129,4,'#17685d')+chips(99,137,2,'#ae3240')+chips(178,126,6,'#aa343b')+chips(151,137,3,'#d39338'),
   blackjack:()=>card(96,73,-13,0,'J')+card(143,73,15,1,'A')+chips(178,131,3,'#21756a')+`<g transform="translate(67 105) rotate(-12)"><circle r="32" cy="4" fill="#6e321c"/><circle r="32" fill="#f8c469" stroke="#fff1ad" stroke-width="2"/><circle r="28" fill="#a9612b" stroke="#fbeaaa" stroke-width="3" stroke-dasharray="4 6"/><circle r="23" fill="#fee196" stroke="#f9cb6d"/><text text-anchor="middle" y="10" font-size="30" font-family="Georgia,serif" font-weight="bold" fill="#874422">21</text></g>`,
   gin:()=>`<g transform="translate(24 3)">

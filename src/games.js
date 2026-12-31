@@ -17,7 +17,7 @@ const Cards=(()=>{
 })();
 const Games=(()=>{
  const {rank,suit,ranks,byRank,bySuit,deck}=Cards;
- const names={holdem:'Texas Hold’em',blackjack:'Blackjack',fish:'Go Fish',gin:'Gin Rummy',klondike:'Klondike'};
+ const names={holdem:'Texas Hold’em',blackjack:'Blackjack',fish:'Go Fish',gin:'Gin Rummy',klondike:'Klondike',spider:'Spider Solitaire'};
  const games=Object.keys(names);
  const pips=c=>Math.min(10,rank(c)), sum=a=>a.reduce((s,n)=>s+n,0);
  const points=h=>sum(h.map(pips));

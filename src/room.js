@@ -3,7 +3,7 @@
 function tableLink(api,events){
  let connected=false,peer='',other='',match='',role='',ref=null,rev=0,seq=0,pending=null,game='',inbox=null;
  const id=()=>Array.from(crypto.getRandomValues(new Uint32Array(3)),n=>n.toString(36)).join('-');
- let me=id(),room='',guestView=null;
+ let me=id(),room='',guestView=null,offerRules;
  const active=()=>!!(match&&['host','guest'].includes(role));
  const ready=()=>!!(connected&&peer);
  function send(op,data={}){
@@ -53,9 +53,9 @@ function tableLink(api,events){
      events.play(Games.view(ref,0),0);
    }
  }
- function invite(g){
+ function invite(g,choices){
    if(!ready()||!Games.games.slice(0,4).includes(g)||active())return;
-   match=id();game=g;role='offer';send('offer',{g});
+   match=id();game=g;role='offer';offerRules=Games.rules(g,choices);send('offer',{g,rules:offerRules});
  }
  function accept(){
    if(!inbox||!ready())return;
@@ -72,7 +72,7 @@ function tableLink(api,events){
  function perform(p,a){
    if(a?.type==='again'){
      if(ref.phase!=='over')return false;
-     ref=Games.deal(game,Games.matchOver(ref)?null:ref);
+     ref=Games.deal(game,Games.matchOver(ref)?null:ref,false,ref.rules);
    }else if(!Games.act(ref,p,a))return false;
    rev++;present();return true;
  }
@@ -128,26 +128,26 @@ function tableLink(api,events){
        if(match===d.m||inbox?.m===d.m)return;
        if(active()||inbox||(role==='offer'&&me<other)){send('leave',{m:d.m});return}
        if(role==='offer')leave();
-       inbox={m:d.m,g:d.g};events.offer(d.g);return;
+       inbox={m:d.m,g:d.g};events.offer(d.g,Games.rules(d.g,d.rules));return;
      }
      if(d.op==='leave'&&(match===d.m||inbox?.m===d.m)){
        leave();events.ended('Your friend left the table.');return;
      }
      if(!match||d.m!==match)return;
      if(d.op==='yes'&&role==='offer'){
-       role='host';ref=Games.deal(game);rev=0;present();
+       role='host';ref=Games.deal(game,null,false,offerRules);rev=0;present();
      }else if(d.op==='move'&&role==='host'){
        if(d.rev!==rev||!perform(1,d.a))send('table',{rev,s:Games.view(ref,1)});
      }else if(d.op==='table'&&role==='guest'&&Number.isSafeInteger(d.rev)&&d.rev>=rev&&valid(d.s)){
        if(d.rev===rev&&!pending)return;
-       pending=null;rev=d.rev;guestView=d.s;checkpoint();events.play(guestView,1);
+       pending=null;rev=d.rev;guestView={...d.s,rules:Games.rules(game,d.s.rules)};checkpoint();events.play(guestView,1);
      }else if(d.op==='sync'&&role==='host')send('table',{rev,s:Games.view(ref,1)});
    });
    api.on('error',()=>{if(connected)events.error('The room is busy. Retrying…')});
    setInterval(()=>{
      if(!connected)return;
      if(!peer)send('hello');
-     else if(role==='offer')send('offer',{g:game});
+     else if(role==='offer')send('offer',{g:game,rules:offerRules});
      else if(role==='guest'){
        if(rev===-1)send('yes');
        else if(pending)send('move',pending);

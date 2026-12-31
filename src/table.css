@@ -78,7 +78,7 @@ body:has(.play.fish):before{background:radial-gradient(ellipse at 50% 40%,#205d6
 .handline .court,.revealed .court{width:54%;left:66%}
 .card.meld:after{content:"";position:absolute;bottom:4%;width:88%;left:6%;height:4px;border-radius:3px;background:#d09b44}
 .card.m1:after{background:#429780}.card.m2:after{background:#ab5e55}
-.card.picked{transform:translateY(-10px);box-shadow:0 0 0 3px var(--gold),0 7px 15px #0005;z-index:4}
+.card.picked{transform:translateY(-10px) rotate(-2deg);box-shadow:0 0 0 3px var(--gold),0 7px 15px #0005;z-index:4}
 .card[data-act]:hover{box-shadow:0 0 0 2px var(--gold)}
 .you{gap:8px}
 #app:is(.gin,.fish) .felt{grid-template-rows:.87fr 1fr .59fr 1.47fr .62fr}
@@ -158,3 +158,47 @@ html:is([data-theme=quilt],[data-theme=blue]) body:has(#app)::before{
 html[data-theme=quilt] .bar{background:#05162445}
 html[data-theme=quilt] :is(.note,.turn,.scoreK,.coins){text-shadow:0 1px 4px #0009}
 html[data-theme=quilt] .actions button:not(.gold){background:#06171f55}
+
+/* Translation tracks the finger. Only the lift and the landing are animated. */
+#app.patience{overflow:clip}
+.patience .card,.patience .card:active{transition:none;transform:none;cursor:grab}
+.patience .card.covered{cursor:pointer}
+.patience .lift{pointer-events:none}
+.patience :is(.raised,.lift){box-shadow:0 10px 20px -4px #04150fb0,0 0 0 1px var(--gold)}
+.card .turn-card{position:absolute;inset:0;border-radius:inherit;pointer-events:none;transform-style:preserve-3d;box-shadow:0 4px 10px -1px #031b1266}
+.card .turn-card>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card .turn-card>:last-child{transform:rotateY(180deg)}
+.card.turning{box-shadow:none}
+#columns .spot{height:100%;border:0;background:none}
+#columns .spot:after{inset:0 0 auto;height:calc(var(--w)*1.39);box-sizing:border-box;border-radius:inherit;border:1px solid #fbf3bd3a;background:#0002;pointer-events:none}
+#columns .target:empty{outline:none;box-shadow:none}
+#columns .target:empty:after{outline:2px solid var(--gold)}
+.spot.landing .card:last-child,#columns .landing:empty:after,.spot.landing>.pip{outline:3px solid #9effc8;box-shadow:0 0 19px #90ffc497}
+.ktop .spot{border:0;box-shadow:inset 0 0 0 1px #fbf3bd3a}
+.ktop .spot.target>.recycle{box-shadow:0 0 0 2px var(--gold);border-radius:inherit}
+.ktop:has([data-pile="11"] .card:nth-child(2)) .scoreK{transform:translateX(calc(var(--w)*.29))}
+.ktop.rightStock:has([data-pile="11"] .card:nth-child(2)) .scoreK{transform:translateX(calc(var(--w)*-.29))}
+.ktop [data-pile="11"] .card:disabled .index{left:2%;top:3%;height:auto;flex-direction:column;--unit:calc(var(--w)*.85);gap:0}
+.ktop.rightStock [data-pile="11"] .card:disabled .index{left:auto;right:2%}
+.ktop [data-pile="11"] .card:disabled .lower{display:none}
+.ktop [data-pile="11"] .card:disabled{pointer-events:none}
+.ktop:has([data-pile="11"] .card:nth-child(2)) .scoreK small{font-size:min(.72em,calc(var(--w)*.18))}
+#app.colorful .suit2{color:#127254}
+#app.colorful .suit3{color:#2060bc}
+.large .index{--unit:min(var(--w),calc(var(--edge-space,var(--w))*2.59));height:calc(var(--unit)*.386);gap:calc(var(--unit)*.044)}
+.large .index b{font:700 calc(var(--unit)*.38)/1 DM,Arial,sans-serif}
+.large .index .pip{width:calc(var(--unit)*.28)}
+.large .jack-mark path:last-child{display:block}
+.large .jack-mark path:first-child,.large .lower,.large .pips{display:none}
+.large .big-pip{display:block;position:absolute;width:59%;left:20.5%;top:32%}
+.large .big-pip .pip{display:block;width:100%}
+.large :is(.rank1,.rank11,.rank12,.rank13) .big-pip{display:none}
+.large :is(.ace,.court){top:59%}
+.large .handline .index{--unit:var(--w)}
+.still *{animation:none!important;transition:none!important}
+@media(max-width:380px) and (orientation:portrait){
+ .bar{grid-template-columns:auto 1fr auto}
+ .bar h1{font-size:19px;white-space:nowrap}
+ .bar>div{gap:3px}
+ .patience .bar [data-act=newK]{display:none}
+}

@@ -9,6 +9,8 @@ Run the browser checks with Chrome installed and Playwright available to Node. T
 ```sh
 node build.cjs
 node tests/logic.cjs
+node tests/klondike-book.cjs
+node tests/handling.cjs
 node tests/offline.cjs
 node tests/spider.cjs
 node tests/lessons.cjs
@@ -17,6 +19,8 @@ node tests/ams.cjs
 node tests/handoff.cjs
 ```
 
+The Klondike check replays every included deal with the app’s hints. To reproduce the catalog, put [turn1.jsonl](https://klondikesolitaire.com/data/winnability/turn1.jsonl) and [turn3.jsonl](https://klondikesolitaire.com/data/winnability/turn3.jsonl) from the credited study in build/ as klondike-turn1.jsonl and klondike-turn3.jsonl. Run `node tests/klondike-book.cjs --import` before building. The importer pins the input hashes, accepts only published wins and checks which stock limits work. Keep the credits in the offline file and README.
+
 The QR test pairs two local browser profiles over WebRTC. The handoff test runs the AMS page loader and storage bridge with simulated room and checkpoint events. Neither contacts friends. Check a physical phone and another device before declaring native handoff verified.
 
 ## Package
@@ -24,10 +28,10 @@ The QR test pairs two local browser profiles over WebRTC. The handoff test runs 
 Increase the version in manifest.json. Keep `game.room` for save continuity. Substitute the new version below and use a fresh file in build/.
 
 ```sh
-allmystuff apps pack manifest.json --html "build/Card Games.html" --icon "build/Card Games.png" --out build/CardGames-1.3.0.amsapp --dry-run
-allmystuff apps pack manifest.json --html "build/Card Games.html" --icon "build/Card Games.png" --out build/CardGames-1.3.0.amsapp
-allmystuff apps validate build/CardGames-1.3.0.amsapp
-node prepare.mjs build/CardGames-1.3.0.amsapp
+allmystuff apps pack manifest.json --html "build/Card Games.html" --icon "build/Card Games.png" --out build/CardGames-1.4.0.amsapp --dry-run
+allmystuff apps pack manifest.json --html "build/Card Games.html" --icon "build/Card Games.png" --out build/CardGames-1.4.0.amsapp
+allmystuff apps validate build/CardGames-1.4.0.amsapp
+node prepare.mjs build/CardGames-1.4.0.amsapp
 node prepare.mjs --check
 allmystuff apps update game.room --file CardGames.amsapp --dry-run
 ```

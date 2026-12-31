@@ -10,8 +10,8 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="
 <g transform="translate(-12 -7) scale(1.18)">${icons.card(89,110,-17,1,'K')}${icons.card(145,110,16,0,'A')}${icons.chips(96,170,4,'#b94136')}${icons.chips(140,176,2,'#156456')}${icons.star(43,65,10)}${icons.star(176,38,9)}</g></svg>`;
 const icon=fs.existsSync('assets/icon.png')&&!process.argv.includes('--redraw')?fs.readFileSync('assets/icon.png'):await require('sharp')(Buffer.from(svg)).resize(256).png().toBuffer();
 fs.writeFileSync('build/Card Games.png',icon);
-const css=['style','table','lessons'].map(n=>read('src/'+n+'.css')).join('\n');
-const scripts=['solo','room','spider/game','spider/catalog','spider/deals','spider/backs','spider/victory','spider/app','app','lessons','actions'];
+const css=['style','table','lessons','settings'].map(n=>read('src/'+n+'.css')).join('\n');
+const scripts=['klondike-book','solo','room','motion','spider/game','spider/catalog','spider/deals','spider/backs','spider/victory','spider/app','app','settings','lessons','actions'];
 const js=lib+'\n'+scripts.map(n=>read('src/'+n+'.js')).join('\n');
 new vm.Script(js);
 const mime={woff2:'font/woff2',png:'image/png',webp:'image/webp',svg:'image/svg+xml'};

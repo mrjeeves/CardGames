@@ -45,3 +45,26 @@ for(let i=0;i<100;i++){
  }
 }
 console.log('Klondike 100 games checked')
+
+// Every setting should affect the deal or the legal plays, not only the label.
+const cash=G.deal('holdem',null,true,{stack:2000,blind:50});
+a.deepEqual(cash.paid,[25,50]);a.equal(cash.raise,50);a.equal(cash.chips[0],1975);
+a.deepEqual(G.deal('holdem',cash,true,{stack:500}).rules,cash.rules);
+const soft=hit=>{
+ const game=G.deal('blackjack',null,true,{soft:hit,double:true});
+ Object.assign(game,{phase:'play',hands:[[9,7],[]],dealer:[0,5],bets:[10,0],stock:[3]});
+ a.equal(G.act(game,0,{type:'double'}),false);
+ a.ok(G.act(game,0,{type:'stand'}));return game.net[0];
+};
+a.equal(soft(false),10);a.equal(soft(true),-10);
+const five=G.deal('fish',null,true,{hand:5,bonus:false});
+Object.assign(five,{hands:[[0,1],[5,6]],stock:[13,20]});
+a.ok(G.act(five,0,{type:'ask',n:1}));a.equal(five.turn,1);
+const gin=G.deal('gin',null,true,{target:50,knock:0});
+gin.score[0]=50;a.ok(G.matchOver(gin));
+Object.assign(gin,{phase:'discard',hands:[[0,1,2,3,4,5,6,7,8,13,25],[]]});
+a.equal(G.act(gin,0,{type:'discard',n:25,knock:true}),false);
+a.deepEqual(G.rules('fish',{hand:51,bonus:'yes',hidden:[1]}),{hand:7,bonus:true});
+const old=K.start();delete old.rules;delete old.score;delete old.pass;delete old.initial;
+a.ok(K.move(old,12));a.equal(old.stock.length,23);
+console.log('Custom blinds, soft 17, double, fish turns, gin limits and legacy saves passed');

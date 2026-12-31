@@ -68,6 +68,8 @@ const loader=read('bundle-loader.js');
   const readSave=(save,k)=>JSON.parse(new Map(JSON.parse(save)).get(k));
   for(let i=0;i<2;i++)await boot(i);
   const tap=(i,k)=>frame(i).locator('[data-act="'+k+'"]').first().tap();
+  const noOverflow=async i=>assert.equal(await frame(i).locator('body').evaluate(()=>document.documentElement.scrollHeight-innerHeight),0);
+  await noOverflow(0);await noOverflow(1);
   await tap(0,'pick-klondike');await tap(0,'start');
   await frame(0).locator('main.patience').waitFor();
   const solo=await checkpoint(0);

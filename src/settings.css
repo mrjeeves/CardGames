@@ -1,0 +1,74 @@
+/* Game options. Keep the primary buttons in reach on short phones. */
+dialog.preferences{width:min(94vw,704px);max-height:94dvh}
+.preferences article{padding:20px 24px;gap:15px}
+.preferences .summary{overflow-wrap:anywhere}
+.preferences h2{text-align:left;font-size:clamp(23px,3.3vw,32px)}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.panes section+section{margin-top:14px}
+.panes h3{font-size:15px;font-weight:700;color:var(--gold);margin:0 0 5px}
+.panes p,.pick .summary,.invite .summary{font-size:15px;color:var(--muted);line-height:1.4;margin:0;text-align:left}
+.pick .summary,.invite .summary{text-align:center}
+.setting,.setting>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.setting{min-height:46px;font-size:16px;font-weight:650;border-top:1px solid #f7e1b324}
+.setting>div{gap:0;border-radius:21px;background:#0003;border:1px solid #fff2}
+button.switch{flex-shrink:0}
+.setting button{padding:0 10px;font-size:15px;min-height:34px;min-width:34px;border-radius:19px;font-weight:650;white-space:nowrap}
+.setting [aria-pressed=true],.setting [aria-checked=true]{background:#e6bf77;color:#112e2f}
+.setting .switch{width:52px;padding:4px;justify-content:flex-start;min-height:29px}
+.switch:before{content:"";width:21px;height:21px;border-radius:50%;background:currentColor}
+.switch[aria-checked=true]:before{margin-left:auto}
+.preferences .actions{justify-content:flex-end}
+.preferences .actions button{min-width:85px}
+.options .more{display:flex;gap:8px;width:100%}
+.options .more button{padding-inline:6px;flex:1;color:var(--gold);background:none;border:0}
+.pick .more button+button{border-left:1px solid var(--line);border-radius:0}
+.pick .more .line{width:1.1em}
+@media(max-height:520px) and (orientation:landscape){
+ .preferences article{padding:10px 18px;gap:8px}
+ .preferences .panes{gap:18px}
+ .preferences h2{font-size:23px}
+ .setting{min-height:38px;font-size:15px}
+ .setting button{min-height:30px;padding:0 8px;font-size:14px}
+ .panes section+section{margin-top:6px}
+ .panes h3{margin:0 0 2px;font-size:14px}
+ .preferences .actions button{min-height:36px}
+ .preferences article>.circle{top:1px}
+ .pick .scene{height:clamp(42px,14dvh,76px)}
+ .pick article{gap:6px}
+ .pick .options{gap:4px}
+ .pick .summary{font-size:14px}
+}
+@media(max-width:645px) and (orientation:landscape){
+ .setting{font-size:14px}.setting button{padding:0 6px;font-size:13px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ dialog.preferences{width:min(94vw,400px)}
+ .panes{grid-template-columns:1fr;gap:12px}
+ .preferences article{padding:16px;gap:12px}
+ .preferences .actions{gap:6px}
+ .preferences .actions button{min-width:0;flex:auto;font-size:15px;padding-inline:9px}
+ .setting button{font-size:14px;padding-inline:8px}
+ .setting{min-height:43px;font-size:15px}
+}
+@media(max-height:690px) and (orientation:portrait){
+ .preferences .actions{position:sticky;bottom:0;padding:8px 0;background:#0c3032}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .preferences .panes>div:has(section:nth-child(2)){display:contents}
+ .preferences .panes:has(section:nth-child(2)){grid-template-columns:1.16fr 1fr 1fr;gap:12px}
+ .panes section+section{margin-top:0}
+ .panes section:has(.summary){order:5;grid-column:1/-1;display:flex;align-items:baseline;gap:10px}
+ .panes section:has(.summary) h3{flex:none}
+ .panes:has(section:nth-child(2)) .setting{flex-wrap:wrap;gap:2px}
+ .panes:has(section:nth-child(2)) .setting:has([aria-pressed]){padding:3px 0}
+ .panes:has(section:nth-child(2)) .setting button{font-size:13px;padding-inline:7px}
+ .panes:has(section:nth-child(2)) .setting{font-size:14px}
+ .panes:has(section:nth-child(2)) .setting .switch{width:43px}
+}
+@media(max-height:460px) and (max-width:690px) and (orientation:landscape){
+ .panes:has(section:nth-child(2)) .setting button{font-size:13px;padding-inline:4px;min-width:28px}
+ .preferences .panes:has(section:nth-child(2)){grid-template-columns:1fr 1fr 1fr;gap:5px 12px}
+ .panes:has(section:nth-child(2)) .setting{min-height:34px;font-size:13px}
+ .panes:has(section:nth-child(2)) .setting .switch{min-width:34px;width:38px;min-height:24px;padding:3px}
+ .switch:before{width:17px;height:17px}
+}

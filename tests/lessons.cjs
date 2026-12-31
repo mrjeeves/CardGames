@@ -26,6 +26,7 @@ const url=require('url').pathToFileURL(require('path').resolve('build/Card Games
      const issue=result.some(Boolean);
      if(issue)console.log(prefix,result);
      if(issue||[844,390].includes(width)||width===1366&&n===0)await snap(prefix);
+     assert.ok(!issue,prefix+' diagram overflow');
      if(n===0){
        await tap('reference');if(g==='holdem'&&width===390){await p.locator('dialog[open]').evaluate(el=>el.scrollTop=el.scrollHeight);await snap('chart')}
        await tap('step-0');

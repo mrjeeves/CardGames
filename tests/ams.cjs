@@ -61,7 +61,15 @@ const bootstrap=neighbors+'\n'+room+'\nwindow.startRoom = '+function(doc,host,ap
   await pages[0].waitForTimeout(1300);for(const p of pages)console.log(await p.evaluate(()=>[statusRoom.status,statusRoom.connected,metrics]));for(const f of frames)await f.locator('.online').waitFor({timeout:9000});
   const press=async(i,name)=>frames[i].locator('[data-act="'+name+'"]').first().tap();
   const invite=async(g)=>{
-    await press(0,'pick-'+g);await press(0,'friend');await press(1,'join');
+    await press(0,'pick-'+g);
+    if(g==='holdem'){
+      await press(0,'options');
+      await frames[0].getByRole('button',{name:'10 / 20',exact:true}).tap();
+      await press(0,'doneOptions');
+    }
+    await press(0,'friend');
+    if(g==='holdem')await frames[1].getByText(/Blinds 10 \/ 20/).waitFor();
+    await press(1,'join');
     for(const f of frames)await f.locator('main.play.'+g).waitFor();
   };
   const leave=async()=>{
@@ -70,6 +78,7 @@ const bootstrap=neighbors+'\n'+room+'\nwindow.startRoom = '+function(doc,host,ap
     for(const f of frames)await f.locator('.lobby').waitFor();
   };
   await invite('holdem');
+  for(const f of frames)await f.getByText('Blinds 10 / 20',{exact:true}).waitFor();
   for(let i=0;i<8;i++){
     const p=i<2?i:(i+1)%2;
     if(i===0){await press(0,'raise');await press(0,'confirm')}else await press(p,'call');

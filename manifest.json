@@ -1,6 +1,6 @@
 {
   "format":"ams.app/v1","id":"game.room","name":"Card Games",
   "description":"Six card games including Spider Solitaire and Klondike. Play four with a friend and choose your own card backs, faces and quilted tables.",
-  "version":"1.3.0","visibility":"public","view":"page","desktop":"window",
+  "version":"1.4.0","visibility":"public","view":"page","desktop":"window",
   "page":{"multiplayer":true,"players":2,"dropIn":true}
 }

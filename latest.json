@@ -1,16 +1,16 @@
 {
   "id": "game.room",
   "name": "Card Games",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Six card games including Spider Solitaire and Klondike. Play four with a friend and choose your own card backs, faces and quilted tables.",
-  "url": "https://raw.githubusercontent.com/mrjeeves/CardGames/v1.3.0/CardGames.amsapp",
-  "bytes": 1431012,
-  "sha256": "e09f0774239d9ba9e51e02bc89553dd26c6e2b1624d615220a17afe826316e14",
-  "icon": "https://raw.githubusercontent.com/mrjeeves/CardGames/v1.3.0/icon.png",
+  "url": "https://raw.githubusercontent.com/mrjeeves/CardGames/v1.4.0/CardGames.amsapp",
+  "bytes": 1446640,
+  "sha256": "f5e291861d0d69e739a55c4666101c7ee9107f9467647433d4aa14d2dee70a2d",
+  "icon": "https://raw.githubusercontent.com/mrjeeves/CardGames/v1.4.0/icon.png",
   "multiplayer": true,
   "players": 2,
   "dropIn": true,
-  "release": "https://github.com/mrjeeves/CardGames/releases/tag/v1.3.0",
-  "download": "https://github.com/mrjeeves/CardGames/releases/download/v1.3.0/CardGames.amsapp",
-  "offline": "https://github.com/mrjeeves/CardGames/releases/download/v1.3.0/CardGames.html"
+  "release": "https://github.com/mrjeeves/CardGames/releases/tag/v1.4.0",
+  "download": "https://github.com/mrjeeves/CardGames/releases/download/v1.4.0/CardGames.amsapp",
+  "offline": "https://github.com/mrjeeves/CardGames/releases/download/v1.4.0/CardGames.html"
 }

@@ -65,7 +65,7 @@ const lessons={
    ()=>showCards('Set · same rank','7C 7H 7S')+showCards('Run · same suit','4H 5H !6H')],
   ['Draw one, discard one','Draw from the stock or take the top discard. Here the six completes your run. Tap the king, then Discard.',
    ()=>band(showCards('In your hand','4H 5H ~KS'),showCards('Take','*6H'))+band(showCards('Keep','4H 5H !6H'),showCards('Discard','KS'))],
-  ['Count what’s left','Unmatched cards are deadwood. Knock with 10 points or less, or go gin with zero. Aces count 1, face cards count 10.',
+  ['Count what’s left','Unmatched cards are deadwood. Knock at the table limit or below, or go gin with zero. Aces count 1, face cards count 10.',
    ()=>band(showCards('Set','7S 7H 7C 7D','tight'),showCards('Run','3D 4D 5D 6D','tight'))+showCards('Deadwood · 2 + 8 = 10','*2C *8S')],
   ['What goes?','Your other seven cards form melds. Which card would you discard to keep the run in hearts?',
    ()=>showCards('Last four cards','4H 5H 6H KS','fanout'),
@@ -74,9 +74,9 @@ const lessons={
  klondike:[
   ['Stack by color','Build down one rank at a time, alternating black and red. Here a red queen fits on a black king, then a black jack fits on the queen.',
    ()=>spread('KS QH !JC','column')+flag('King · Queen · Jack')],
-  ['Move a whole stack','Tap the top card of a face-up stack, then a highlighted destination. Or drag the stack there. Only a king can start an empty column.',
+  ['Move a whole stack','Tap a face-up card to move its stack or drag it to a column. With Tap to move off, tap a destination next. Only kings can start empty columns.',
    ()=>band(showCards('Move','8H 7C','column'),arrow(),showCards('Onto a nine','9S !8H !7C','column'))],
-  ['Turn over the stock','Tap the face-down pile to reveal the next card. Play the top face-up card if it fits, or turn another. Tap the empty stock to start through it again.',
+  ['Turn over the stock','Tap the face-down pile to reveal the next card. Play the top face-up card if it fits, or turn another. Tap the empty stock to recycle if you have another pass.',
    ()=>band(showCards('Stock','?'),arrow(),showCards('Top card','!6D'))+flag('One card at a time')],
   ['What goes on the two?','Build the four suit piles up from ace to king. Finish all four to win. Which card comes next on this pile?',
    ()=>showCards('Hearts','AH 2H _')+band(showCards('Choice A','3S'),showCards('Choice B','3H')),
@@ -118,8 +118,11 @@ function reference(){
   ['Two pair','AD AS 5C 5H 3C'],['One pair','4H 4C 7D 8C KS'],['High card','AH JC 9D 6C 2S']
  ];
  const chart=kind==='holdem'?'<h3>Strongest to weakest</h3>'+hands.map(([name,h])=>'<div class="ranking"><b>'+name+'</b>'+spread(h)+'</div>').join(''):'';
+ const active=screen==='lobby'?nextRules(kind):currentRules();
+ const info=kind==='spider'?'':'<p><b>'+summary(kind,active)+'</b></p>';
+ const credits=kind==='klondike'?'<p>Numbered deals adapted from klondikesolitaire.com under CC BY 4.0. We selected wins and checked pass limits.</p>':'';
  const paragraphs=rules[kind].map((s,i)=>'<p>'+(kind==='holdem'&&i===2?'A royal flush is an ace-high straight flush. Ties split the pot. Bets are capped at the smaller stack.':s)+'</p>').join('');
- popup('reference',names[kind],btn('step-'+lessonIndex,icon('left')+'Back to examples','returnLink')+paragraphs+chart+btn('step-'+lessonIndex,'Back to examples','gold'));
+ popup('reference',names[kind],btn('step-'+lessonIndex,icon('left')+'Back to examples','returnLink')+info+paragraphs+chart+credits+btn('step-'+lessonIndex,'Back to examples','gold'));
 }
 dlg.addEventListener('touchstart',e=>{swipeStart=modal==='lesson'&&e.touches.length===1?e.touches[0]:null},{passive:true});
 dlg.addEventListener('touchend',e=>{

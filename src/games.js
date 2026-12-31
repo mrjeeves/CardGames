@@ -24,22 +24,35 @@ const Games=(()=>{
  const who=p=>'Player '+(p+1);
  function take(s,p,n=1){s.hands[p].push(...s.stock.splice(0,n))}
  function finish(s,winner,reason){s.phase='over';s.winner=winner;s.reason=reason;s.turn=-1}
- function deal(g,prev,solo=false){
-   const s={g,hands:[[],[]],stock:deck(),turn:prev?1-prev.starter:0,phase:'play',msg:'',round:(prev?.round||0)+1,solo};
+ // Only these table rules travel in invitations and public views.
+ const variants={
+   holdem:{stack:[500,1000,2000],blind:[10,20,50]},
+   blackjack:{stack:[500,1000,2000],soft:[false,true],double:[false,true]},
+   fish:{hand:[7,5],bonus:[true,false]},
+   gin:{target:[100,50,150],knock:[10,5,0]},
+   klondike:{draw:[1,3],limit:[0,1,3],winnable:[true,false]}
+ };
+ function rules(g,raw){
+   return Object.fromEntries(Object.entries(variants[g]||{}).map(([k,allowed])=>
+     [k,allowed.includes(raw?.[k])?raw[k]:allowed[0]]));
+ }
+ function deal(g,prev,solo=false,choices){
+   const opts=rules(g,prev?prev.rules:choices);
+   const s={g,rules:opts,hands:[[],[]],stock:deck(),turn:prev?1-prev.starter:0,phase:'play',msg:'',round:(prev?.round||0)+1,solo};
    s.starter=s.turn;
    if(g==='holdem'){
-     s.chips=prev?.chips.slice()||[500,500];s.paid=[0,0];s.street=[0,0];s.board=[];s.acted=false;s.raise=10;
+     s.chips=prev?.chips.slice()||[opts.stack,opts.stack];s.paid=[0,0];s.street=[0,0];s.board=[];s.acted=false;s.raise=opts.blind;
      take(s,0,2);take(s,1,2);
      const cap=Math.min(...s.chips);
-     bet(s,s.turn,Math.min(5,cap));bet(s,1-s.turn,Math.min(10,cap));s.msg='Blinds 5 / 10';
+     bet(s,s.turn,Math.min(opts.blind/2,cap));bet(s,1-s.turn,Math.min(opts.blind,cap));s.msg='Blinds '+opts.blind/2+' / '+opts.blind;
      if(s.paid[0]===s.paid[1]) nextStreet(s);
    } else if(g==='blackjack'){
-     s.turn=0;s.starter=0;s.dealer=[];s.chips=prev?.chips.slice()||[500,500];s.bets=[0,0];s.phase='bet';
+     s.turn=0;s.starter=0;s.dealer=[];s.chips=prev?.chips.slice()||[opts.stack,opts.stack];s.bets=[0,0];s.phase='bet';
    } else if(g==='gin'){
      s.score=prev?.score.slice()||[0,0];take(s,0,10);take(s,1,10);s.pile=s.stock.splice(0,1);s.phase='draw';
      s.hands.forEach(h=>h.sort(bySuit));
    } else if(g==='fish'){
-     s.books=[[],[]];take(s,0,7);take(s,1,7);books(s,0);books(s,1);
+     s.books=[[],[]];take(s,0,opts.hand);take(s,1,opts.hand);books(s,0);books(s,1);
    }
    return s;
  }
@@ -87,7 +100,7 @@ const Games=(()=>{
      return pot(s,diff===0?-1:diff>0?0:1,pokerLabel(a[diff>=0?0:1]));
    }
    s.board.push(...s.stock.splice(0,s.board.length?1:3));
-   s.street=[0,0];s.raise=10;s.acted=false;s.turn=1-s.starter;
+   s.street=[0,0];s.raise=s.rules?.blind||10;s.acted=false;s.turn=1-s.starter;
  }
  function poker(s,p,{type,n}){
    const {call,max,min}=options(s,p);
@@ -107,9 +120,12 @@ const Games=(()=>{
    return val;
  }
  const natural=h=>h.length===2&&total(h)===21;
+ function canDouble(s,p){
+   return s.hands[p].length===2&&s.chips[p]>=2*s.bets[p]&&(!s.rules?.double||[9,10,11].includes(total(s.hands[p])));
+ }
  function settle21(s){
    if(!natural(s.dealer)&&s.hands.some(h=>h.length&&!natural(h)&&total(h)<=21))
-     while(total(s.dealer)<17)s.dealer.push(s.stock.shift());
+     while(total(s.dealer)<17||s.rules?.soft&&total(s.dealer)===17&&points(s.dealer)===7)s.dealer.push(s.stock.shift());
    const d=total(s.dealer);
    s.net=s.hands.map((h,p)=>{
      const v=total(h),b=s.bets[p];
@@ -137,7 +153,7 @@ const Games=(()=>{
      s.phase='play';s.turn=-1;advance21(s);return true;
    }
    const hand=s.hands[p];
-   if(type==='double'&&hand.length===2&&s.chips[p]>=2*s.bets[p])s.bets[p]*=2;
+   if(type==='double'&&canDouble(s,p))s.bets[p]*=2;
    else if(type!=='stand'&&type!=='hit')return false;
    if(type!=='stand')take(s,p);
    if(type!=='hit'||total(hand)>=21)advance21(s);
@@ -149,7 +165,7 @@ const Games=(()=>{
      if(h.filter(c=>rank(c)===r).length===4){s.books[p].push(r);h=h.filter(c=>rank(c)!==r)}
    }
    s.hands[p]=h.sort(byRank);
-   if(!h.length&&s.stock.length){take(s,p,Math.min(7,s.stock.length));books(s,p)}
+   if(!h.length&&s.stock.length){take(s,p,Math.min(s.rules?.hand||7,s.stock.length));books(s,p)}
  }
  function fish(s,p,{type,n}){
    const q=1-p;
@@ -159,7 +175,7 @@ const Games=(()=>{
    s.hands[p].push(...got);
    let again=got.length>0;
    if(!again&&s.stock.length){
-     take(s,p);again=rank(s.hands[p].at(-1))===n;
+     take(s,p);again=s.rules?.bonus!==false&&rank(s.hands[p].at(-1))===n;
    }
    s.msg=who(p)+' asked for '+ranks[n-1]+'s. '+(got.length?'Got '+got.length+'!':again?'Lucky catch!':'Go fish!');
    s.lastAsk={p,n};books(s,p);books(s,q);
@@ -207,7 +223,7 @@ const Games=(()=>{
    }
    if(type!=='discard'||!s.hands[p].includes(n)||s.forbidden===n)return false;
    const q=1-p,h=s.hands[p].filter(c=>c!==n),a=ginHand(h);
-   if(knock&&a.dead>10)return false;
+   if(knock&&a.dead>(s.rules?.knock??10))return false;
    s.hands[p]=h;s.pile.push(n);s.forbidden=null;s.msg=who(p)+' discarded the '+Cards.name(n);
    if(knock||a.dead===0){
      const b=ginHand(s.hands[q]),d=a.dead?layoff(b.free,a.groups):b.dead;
@@ -223,25 +239,26 @@ const Games=(()=>{
    if(!s||s.turn!==p||s.phase==='over'||!a||typeof a!=='object'||!Number.isInteger(p))return false;
    return ({holdem:poker,blackjack:twentyOne,fish,gin})[s.g](s,p,a);
  }
- function bot(s){
+ function bot(s,easy=false){
    const h=s.hands[1],pick=a=>a[Math.floor(Math.random()*a.length)];
    if(s.g==='fish'){
      const req=s.lastAsk?.n;
      const ranks=h.map(rank);
-     return {type:'ask',n:ranks.includes(req)&&Math.random()<.8?req:pick(ranks)};
+     return {type:'ask',n:!easy&&ranks.includes(req)&&Math.random()<.8?req:pick(ranks)};
    }
    if(s.g==='gin'){
      if(s.phase==='draw'){
        const c=s.pile.at(-1);
-       return {type:h.some(x=>rank(x)===rank(c)||suit(x)===suit(c)&&Math.abs(x-c)<=2)&&Math.random()<.58?'take':'stock'};
+       return {type:!easy&&h.some(x=>rank(x)===rank(c)||suit(x)===suit(c)&&Math.abs(x-c)<=2)&&Math.random()<.58?'take':'stock'};
      }
      const hands=h.filter(c=>c!==s.forbidden).map(n=>({n,dead:ginHand(h.filter(c=>c!==n)).dead}));
-     const b=hands.sort((a,b)=>a.dead-b.dead||pips(b.n)-pips(a.n))[0];
-     return {type:'discard',n:b.n,knock:b.dead<=10};
+     const b=easy&&Math.random()<.45?pick(hands):hands.sort((a,b)=>a.dead-b.dead||pips(b.n)-pips(a.n))[0];
+     return {type:'discard',n:b.n,knock:b.dead<=(s.rules?.knock??10)};
    }
    const {call,min,max}=options(s,1),a=best(h.concat(s.board));
    const v=h.map(c=>rank(c)===1?14:rank(c));
    const power=a.length?Math.min(.97,.24+a[0]*.21+Math.max(...v)*.009):v[0]===v[1]?.84:sum(v)/37;
+   if(easy)return {type:call>0&&call>sum(s.paid)*.3&&power<.4?'fold':'call'};
    if(call&&call>10&&call/(sum(s.paid)+call)>power*Math.random()+.095)return {type:'fold'};
    if(max>call&&Math.random()<power*.39&&min<100)return {type:'raise',n:Math.max(min,Math.min(max,call+10*Math.ceil(sum(s.paid)/24)))};
    return {type:'call'};
@@ -252,7 +269,7 @@ const Games=(()=>{
    return {...table,stock:stock.length,hands:hands.map((h,i)=>i===p||s.show||s.g==='blackjack'?h.slice():h.map(()=>-1)),
      dealer:dealer?.map((c,i)=>!i||s.show?c:-1),pile:pile?.slice(-1)};
  }
- function matchOver(s){return s.g==='gin'?Math.max(...s.score)>=100:s.g==='fish'||!s.chips||Math.min(...s.chips)<10}
- return {games,names,deal,act,view,bot,options,total,natural,best,pokerLabel,ginHand,matchOver,sum};
+ function matchOver(s){return s.g==='gin'?Math.max(...s.score)>=(s.rules?.target||100):s.g==='fish'||!s.chips||Math.min(...s.chips)<10}
+ return {games,names,rules,variants,canDouble,deal,act,view,bot,options,total,natural,best,pokerLabel,ginHand,matchOver,sum};
 })();
 if(typeof module!=='undefined')module.exports={Cards,Games};

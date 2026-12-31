@@ -1,11 +1,12 @@
-## Card Games 1.3.0
+## Card Games 1.4.0
 
-**Spider Solitaire** joins the collection as the sixth solo game. Choose a winnable deal, play with one, two or four suits, and use hints, undo and redo. The new illustrated lesson shows when a stack can move. Clear all eight runs to see the card cascade, then tap to skip or replay it.
+Klondike stacks tilt together, track your finger and settle into place. Drop anywhere in the destination column, or tap a card to play it. The extra scrollbar on the game shelf and tables is fixed.
 
-Tap the cards icon on the home screen or the gear in Spider to personalize all six games.
+- **Klondike** adds 1,969 verified winnable deals, draw one or three, stock pass limits, same-deal restart, scoring, auto-finish and a choice of stock side.
+- **Hold’em** adds starting chips and blinds. **Blackjack** adds starting chips, soft 17 and doubling rules.
+- Choose a target score, knock limit and hand order in **Gin Rummy**. Choose hand size, lucky-draw turns and ask confirmation in **Go Fish**.
+- Open **Options** before playing or tap the sliders at the table for game rules, large print, four-color suits, sound and motion. Adjust speed and difficulty where you play against a computer. Friends see the host’s rules before joining.
 
-- Choose from 12 embroidered backs, including the sewing machine, and 12 classic designs.
-- Pick one of eight quilted tables, green or blue felt, or each game’s original colors.
-- Turn on quilted ivory card faces whenever you like. Plain faces remain the default.
+Use the same version on both devices for multiplayer. Update your existing installation to keep its saves. Spider Solitaire retains its existing controls and settings.
 
-Update your existing Card Games installation to keep your saves. Spider has its own save slot here, separate from Klondike and from the standalone Spider app. Use **CardGames.amsapp** for AMS multiplayer and handoff or **CardGames.html** for offline solo play.
+Klondike deal data adapted from [klondikesolitaire.com](https://klondikesolitaire.com/data/winnability/README.md) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected verified wins and added pass counts and hint choices.

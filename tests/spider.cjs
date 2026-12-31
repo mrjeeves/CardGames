@@ -1,6 +1,6 @@
 // Exercise the portable file without AMS or a network connection.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const url=require('node:url').pathToFileURL(require('node:path').resolve('build/Card Games.html')).href;
+const url=require('node:url').pathToFileURL(require('node:path').resolve('build/Quilted Cards.html')).href;
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
@@ -11,6 +11,10 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('build/
   const saved=k=>p.evaluate(k=>JSON.parse(localStorage.getItem('gr1.'+k)),k);
   const state=async()=> (await saved('spider')).state;
   await p.goto(url);
+  assert.equal(await p.title(),'Quilted Cards');
+  assert.equal(await p.locator('html.quilted-faces[data-theme=quilt][data-quilt=web]').count(),1);
+  await act('style');assert.match(await p.locator('#choose-back').textContent(),/Sewing/);
+  await tap('#choose-front');await tap('button[data-front=classic]');
   assert.equal(await p.locator('html.quilted-faces').count(),0);
   await act('pick-klondike');await act('start');await act('home');
   const klondike=await saved('klondike');
@@ -21,7 +25,7 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('build/
   await tap('[data-collection=Classics]');
   assert.equal(new Set([...quilted,...await backs()]).size,24);
   await tap('[data-collection=Quilts]');await tap('[data-back=sewing]');
-  await act('style');await tap('[data-setting=quiltFaces]');await tap('.themes [data-theme=quilt]');
+  await act('style');await tap('#choose-front');await tap('button[data-front=patch]');await act('style');await tap('.themes [data-theme=quilt]');
   assert.equal(await p.locator('button[data-quilt]').count(),8);
   await tap('button[data-quilt=web]');
   await act('pick-spider');assert.equal(await p.locator('[data-act=friend]').count(),0);

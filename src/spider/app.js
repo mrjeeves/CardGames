@@ -22,11 +22,22 @@ function createSpiderTable({back,afterStyle,muted,setMuted}) {
     indigo:'Midnight Star', honey:'Honeycomb', teal:'Ocean Waves', dahlia:'Red Dahlia'
   };
   const savedPrefs=read(prefKey);
+  const quiltDefaults={theme:'quilt',quilt:'web',front:'patch',back:'sewing',singleSuit:true};
   const prefs = {auto:true, print:null, sound:true, motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
-    colors:false, theme:'classic', quilt:'web', quiltFaces:false, back:'royal', ...savedPrefs};
-  if(!Object.hasOwn(tableQuilts,prefs.quilt)) prefs.quilt='web';
-  if(!Object.hasOwn(Backs.names,prefs.back)) prefs.back='royal';
-  if(!['classic','green','blue','quilt'].includes(prefs.theme)) prefs.theme='classic';
+    colors:false, ...quiltDefaults, ...savedPrefs};
+  // Earlier builds saved the entire original look even when only a game option changed.
+  // Once marked, an intentional switch back to that look always survives a reload.
+  prefs.front=CardFronts.current(savedPrefs,quiltDefaults.front);
+  if(savedPrefs && !Object.hasOwn(savedPrefs,'singleSuit')) prefs.singleSuit=false;
+  if(!prefs.lookVersion){
+    if(prefs.theme==='classic' && prefs.quilt==='web' && prefs.back==='royal' && !savedPrefs?.front && prefs.front==='classic')
+      Object.assign(prefs,quiltDefaults);
+    prefs.lookVersion=1;
+  }
+  if(!Object.hasOwn(tableQuilts,prefs.quilt)) prefs.quilt=quiltDefaults.quilt;
+  if(!Object.hasOwn(Backs.names,prefs.back)) prefs.back=quiltDefaults.back;
+  if(!['classic','green','blue','quilt'].includes(prefs.theme)) prefs.theme=quiltDefaults.theme;
+  prefs.quiltFaces=prefs.front!=='classic';
   const saved = read(storage);
   const resume = G.valid(saved?.state);
   let recent = Array.isArray(prefs.recent)?prefs.recent.filter(Number.isInteger).slice(-24):[];
@@ -132,16 +143,19 @@ function createSpiderTable({back,afterStyle,muted,setMuted}) {
   }
 
   function applyPrefs() {
+    prefs.quiltFaces=prefs.front!=='classic';
     const outer=document.documentElement;
+    const restore=$('#restore-look');
+    if(restore) restore.hidden=Object.entries(quiltDefaults).every(([key,value])=>prefs[key]===value);
     outer.dataset.theme=prefs.theme;
-    outer.classList.toggle('quilted-faces',prefs.quiltFaces);
+    CardFronts.apply(outer,prefs);
     outer.style.setProperty('--card-back',Backs.url(prefs.back));
     if(prefs.theme==='quilt') outer.dataset.quilt=prefs.quilt;
     else delete outer.dataset.quilt;
     root.dataset.theme=prefs.theme;
     if(prefs.theme==='quilt') root.dataset.quilt=prefs.quilt;
     else delete root.dataset.quilt;
-    root.classList.toggle('quilted-faces',prefs.quiltFaces);
+    CardFronts.apply(root,prefs);
     root.classList.toggle('reduced',!prefs.motion);
     root.classList.toggle('four-color',prefs.colors);
   }
@@ -648,11 +662,17 @@ function closePanel() {
         [['classic','Game colors'],['green','Evergreen'],['blue','Midnight blue'],['quilt','Quilts']].map(([name,label])=>
           '<button aria-label="'+label+'" title="'+label+'" aria-pressed="'+(prefs.theme===name)+'" data-theme="'+name+'">'+(name==='classic'?'Auto':name==='quilt'?label:'')+'</button>'
         ).join('')+'</div></div>'+
-        toggle('quiltFaces','Quilted faces',prefs.quiltFaces)+
-        (preview?'':toggle('auto','Auto-move on tap')+toggle('print','Large print',print)+
+        CardFronts.row(prefs)+
+        (preview?button('restore-look',icon('restart')+'Restore quilted look','expand'):toggle('auto','Auto-move on tap')+toggle('print','Large print',print)+
         toggle('colors','Four-color suits')+toggle('motion','Animations')+toggle('sound','Sound effects')+
         (fullscreen?button('expand',icon('expand')+(document.fullscreenElement||document.webkitFullscreenElement?'Exit full screen':'Full screen'),'expand'):''));
+      if(preview)applyPrefs();
+      if(preview)$('#restore-look').onclick=()=>{
+        Object.assign(prefs,quiltDefaults);
+        applyPrefs();write(prefKey,prefs);openPanel('appearance');
+      };
       $('#choose-back').onclick=()=>openPanel('backs');
+      $('#choose-front').onclick=()=>openPanel('fronts');
       $$('.themes button').forEach(b=>b.onclick=()=>{
         if(b.dataset.theme==='quilt') return openPanel('quilts');
         prefs.theme=b.dataset.theme;
@@ -673,6 +693,12 @@ function closePanel() {
           else await (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement);
         } catch {toast('Full screen is unavailable here.');}
       };
+    }
+    if(which==='fronts') {
+      panel.innerHTML=title('Card fronts')+CardFronts.gallery(prefs);
+      CardFronts.bind(prefs,$,$$,()=>{
+        applyPrefs();write(prefKey,prefs);
+      },()=>{closePanel();sound('move');});
     }
     if(which==='quilts') {
       panel.innerHTML=title('Quilted tables')+'<div class="quilt-gallery">'+

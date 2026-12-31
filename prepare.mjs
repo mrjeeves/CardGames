@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 
 // Regenerate into build/ so verification never overwrites a published page.
 execFileSync(process.execPath,['build.cjs','--check'],{stdio:'inherit'});
-const html = readFileSync('build/Card Games.html');
+const html = readFileSync('build/Quilted Cards.html');
 const standalone=readFileSync('CardGames.html');
 assert(standalone.equals(html),'Rebuild the offline HTML before packaging');
 
@@ -26,7 +26,7 @@ assert.deepEqual({ ...header, page: options }, JSON.parse(readFileSync('manifest
 assert.equal(inline, '');
 assert.equal(app.format, 'ams.app/v1');
 assert.equal(app.id, 'game.room');
-assert.equal(app.name, 'Card Games');
+assert.equal(app.name, 'Quilted Cards');
 assert.equal(app.visibility, 'public');
 assert.equal(app.view, 'page');
 assert.match(app.version, /^\d+\.\d+\.\d+$/);
@@ -41,7 +41,7 @@ const index = JSON.parse(archive.toString('utf8', 4, indexEnd));
 assert.deepEqual(index, [['index.html', bundle.unpacked, archive.length - indexEnd]]);
 const page = gunzipSync(archive.subarray(indexEnd), { maxOutputLength: 64 * 1024 * 1024 });
 assert.equal(page.length, bundle.unpacked);
-assert(page.includes('<title>Card Games</title>'));
+assert(page.includes('<title>Quilted Cards</title>'));
 assert(page.equals(Buffer.from(html)), 'Package differs from the game built from this checkout');
 assert.match(encodedIcon, /^data:image\/png;base64,/);
 const icon = Buffer.from(encodedIcon.split(',')[1], 'base64');
@@ -53,14 +53,16 @@ if(check)assert(readFileSync('icon.png').equals(icon), 'Published icon differs f
 const tag = 'v' + app.version;
 const raw = 'https://raw.githubusercontent.com/mrjeeves/CardGames/' + tag + '/';
 const releases = 'https://github.com/mrjeeves/CardGames/releases';
+const packageName = 'QuiltedCards.amsapp';
+const offlineName = 'QuiltedCards.html';
 const metadata = {
   id: app.id, name: app.name, version: app.version,
   description: app.description,
   url: raw + file, bytes: data.length, sha256: sha256(data),
   icon: raw + 'icon.png', multiplayer, players, dropIn,
   release: releases + '/tag/' + tag,
-  download: releases + '/download/' + tag + '/' + file,
-  offline: releases + '/download/' + tag + '/CardGames.html'
+  download: releases + '/download/' + tag + '/' + packageName,
+  offline: releases + '/download/' + tag + '/' + offlineName
 };
 const json = JSON.stringify(metadata, null, 2) + '\n';
 if (check) {
@@ -70,4 +72,7 @@ if (check) {
   writeFileSync('icon.png',icon);
   writeFileSync('latest.json', json);
 }
+// New download names and the stable aliases carry byte-identical files.
+writeFileSync('build/'+packageName,data);
+writeFileSync('build/'+offlineName,html);
 console.log(tag, data.length, metadata.sha256);

@@ -3,12 +3,12 @@
 [data-quilt]{--crop:center}
 [data-quilt=web]{--cloth:url("assets/web-quilt.webp");--crop:32% 44%}
 [data-quilt=rose]{--cloth:url("assets/cloth-rose.webp")}
-[data-quilt=sage]{--cloth:url("assets/cloth-sage.webp")}
-[data-quilt=lavender]{--cloth:url("assets/cloth-lavender.webp")}
-[data-quilt=indigo]{--cloth:url("assets/cloth-indigo.webp");--crop:50% 30%}
-[data-quilt=honey]{--cloth:url("assets/cloth-honey.webp")}
-[data-quilt=teal]{--cloth:url("assets/cloth-teal.webp")}
-[data-quilt=dahlia]{--cloth:url("assets/cloth-dahlia.webp");--crop:50% 37%}
+[data-quilt=sage],.tile.holdem{--cloth:url("assets/cloth-sage.webp")}
+[data-quilt=lavender],.tile.gin{--cloth:url("assets/cloth-lavender.webp")}
+[data-quilt=indigo],.tile.klondike{--cloth:url("assets/cloth-indigo.webp");--crop:50% 30%}
+[data-quilt=honey],.tile.spider{--cloth:url("assets/cloth-honey.webp")}
+[data-quilt=teal],.tile.fish{--cloth:url("assets/cloth-teal.webp")}
+[data-quilt=dahlia],.tile.blackjack{--cloth:url("assets/cloth-dahlia.webp");--crop:50% 37%}
 :is(html,.stage)[data-quilt=rose]{--light:#793c50;--mid:#57293b;--edge:#381625;--deep:#2a1421;--secondary:#f5dbe1;--cloth-opacity:.46}
 :is(html,.stage)[data-quilt=sage]{--light:#375343;--mid:#233e34;--edge:#172e23;--deep:#14261f;--secondary:#dfecdc;--cloth-opacity:.54}
 :is(html,.stage)[data-quilt=lavender]{--light:#594572;--mid:#403059;--edge:#271c40;--deep:#201936;--secondary:#e6def6;--cloth-opacity:.48}
@@ -17,9 +17,10 @@
 :is(html,.stage)[data-quilt=teal]{--light:#236268;--mid:#104345;--edge:#0a3037;--deep:#07242b;--secondary:#cbefef}
 :is(html,.stage)[data-quilt=dahlia]{--light:#81394c;--mid:#5e263d;--edge:#3e162a;--deep:#351327;--secondary:#f6dfe5}
 :is(html,.stage){--royal:url("assets/back.svg")}
+:is(html,.stage){--ivory-cloth:url("assets/cloth-ivory.webp")}
 .quilted-faces .face::before{
   content:"";position:absolute;inset:1px;border-radius:inherit;
-  background:linear-gradient(#fffdf5aa,transparent 30% 70%,#fffdf5aa),url("assets/cloth-ivory.webp") center/cover;
+  background:linear-gradient(#fffdf5aa,transparent 30% 70%,#fffdf5aa),var(--ivory-cloth) center/cover;
   opacity:.67
 }
 .quilted-faces .face::after{

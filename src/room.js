@@ -112,7 +112,7 @@ function tableLink(api,events){
      if(d.op==='hello'||d.op==='here'){
        if(other&&d.me!==other){
          if(room&&active()){events.error('Waiting for your original partner. Leave the table to start over.');return}
-         clear();events.ended('Your friend reopened Card Games. Choose a new table.');
+         clear();events.ended('Your friend reopened Quilted Cards. Choose a new table.');
        }
        const fresh=!peer;peer=from;other=d.me;
        if(d.op==='hello')send('here');

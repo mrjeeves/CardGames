@@ -1,0 +1,112 @@
+/* Suit artwork is anchored inside the original SVG boxes so the indices never move. */
+[data-front=patch]{--spade-patch:url("assets/front-patch-0.webp");--heart-patch:url("assets/front-patch-1.webp");--club-patch:url("assets/front-patch-2.webp");--diamond-patch:url("assets/front-patch-3.webp")}
+[data-front=garden]{--spade-patch:url("assets/front-garden-0.webp");--heart-patch:url("assets/front-garden-1.webp");--club-patch:url("assets/front-garden-2.webp");--diamond-patch:url("assets/front-garden-3.webp")}
+[data-front=gingham]{--spade-patch:url("assets/front-gingham-0.webp");--heart-patch:url("assets/front-gingham-1.webp");--club-patch:url("assets/front-gingham-2.webp");--diamond-patch:url("assets/front-gingham-3.webp")}
+.suit0{--applique:var(--spade-patch)}
+.suit1{--applique:var(--heart-patch)}
+.suit2{--applique:var(--club-patch)}
+.suit3{--applique:var(--diamond-patch)}
+.embroidered .face :is(.pips .pip,.big-pip .pip,.ace){
+  background:var(--applique) center/contain no-repeat
+}
+.embroidered .face :is(.pips .pip,.big-pip .pip,.ace)>*{visibility:hidden}
+.embroidered .face .ace{width:69%}
+.embroidered .face .pips span{width:29%}
+.embroidered .face:is(.rank2,.rank3) .pips span{width:36%}
+.embroidered .face:is(.rank9,.rank10) .pips span{width:26%}
+.embroidered .face::before{opacity:.76}
+.embroidered .face::after{border-color:#90643567}
+.embroidered[data-front=garden] .face::after{border-color:#ab555663}
+.embroidered[data-front=gingham] .face::after{border-color:#466f976b}
+.embroidered:is(.four-color,.colorful) .suit2 :is(.pips .pip,.big-pip .pip,.ace),
+.embroidered .colorful .suit2 :is(.pips .pip,.big-pip .pip,.ace){filter:hue-rotate(-72deg) saturate(1.25) brightness(1.3)}
+.embroidered:is(.four-color,.colorful) .suit3 :is(.pips .pip,.big-pip .pip,.ace),
+.embroidered .colorful .suit3 :is(.pips .pip,.big-pip .pip,.ace){filter:hue-rotate(-132deg) saturate(1.5)}
+.single-suit:not(.print) .face .pips{display:none}
+.single-suit:not(.print) .face .pips~.big-pip{display:block;position:absolute;width:63%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.single-suit:not(.print) .face .pips~.big-pip svg{display:block;width:100%}
+.single-suit .handline .face .pips~.big-pip,.single-suit .revealed .face .pips~.big-pip{width:58%;left:64%;top:56%}
+.single-suit .large .face .pips~.big-pip{top:57%}
+
+/* One stitched portrait per rank and suit. Keep the original corner marks and court SVG for plain decks. */
+.embroidered .suit0.rank11 .court{background-image:url("assets/court-11-0.webp")}
+.embroidered .suit1.rank11 .court{background-image:url("assets/court-11-1.webp")}
+.embroidered .suit2.rank11 .court{background-image:url("assets/court-11-2.webp")}
+.embroidered .suit3.rank11 .court{background-image:url("assets/court-11-3.webp")}
+.embroidered .suit0.rank12 .court{background-image:url("assets/court-12-0.webp")}
+.embroidered .suit1.rank12 .court{background-image:url("assets/court-12-1.webp")}
+.embroidered .suit2.rank12 .court{background-image:url("assets/court-12-2.webp")}
+.embroidered .suit3.rank12 .court{background-image:url("assets/court-12-3.webp")}
+.embroidered .suit0.rank13 .court{background-image:url("assets/court-13-0.webp")}
+.embroidered .suit1.rank13 .court{background-image:url("assets/court-13-1.webp")}
+.embroidered .suit2.rank13 .court{background-image:url("assets/court-13-2.webp")}
+.embroidered .suit3.rank13 .court{background-image:url("assets/court-13-3.webp")}
+.embroidered .face .court{
+  display:block;width:78%;height:61%;background-repeat:no-repeat;
+  background-position:center;background-size:contain
+}
+.embroidered .face .court>*{visibility:hidden}
+.embroidered :is(.handline,.revealed) .face .court{width:59%;height:77%;top:51%;left:65%}
+.embroidered .large .face .court{height:64%}
+.embroidered.print .face .court{height:max(0px,calc(100% - var(--w)*.51))}
+.embroidered.print :is(.rank11,.rank12,.rank13) .big-pip{display:none}
+@media(max-width:595px) and (orientation:portrait){
+ .embroidered.print .face .court{top:calc(var(--w)*.60);height:max(0px,calc(100% - var(--w)*.68));width:83%}
+}
+
+/* A pair of aces shows each fabric at the same scale. */
+dialog[data-page=fronts]{width:min(94vw,930px)}
+dialog[data-page=fronts] #panel{padding:clamp(18px,3vw,30px)}
+.front-gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,1.45vw,18px);--cols:5}
+.front-gallery button{
+  width:calc((100% - (var(--cols) - 1)*clamp(10px,1.45vw,18px))/var(--cols));
+  flex-direction:column;gap:11px;min-width:0;position:relative;
+  font-size:clamp(14px,1.93vw,18px);line-height:1.25;font-weight:650
+}
+.front-pair{
+  width:100%;aspect-ratio:.92;display:flex;position:relative;align-items:center;justify-content:center;
+  container-type:inline-size;border-radius:14px;background:#020f183d;box-shadow:inset 0 0 0 1px #e8d8be35
+}
+.front-sample{
+  position:relative;display:block;text-align:left;flex:none;width:54%;aspect-ratio:1/1.39;
+  color:#182836;border-radius:9%;background:#fffdf8;box-shadow:0 3px 6px #020e1b50
+}
+.front-sample.suit1{color:#bf2536}
+.front-pair .front-sample:first-child{rotate:-13deg;translate:23% -2%}
+.front-pair .front-sample:last-child{rotate:12deg;translate:-23% 3%}
+.front-sample b{position:absolute;left:8%;top:1%;font:650 15cqw/1 Fraunces,Georgia,serif}
+.front-sample .pip{display:block;position:absolute;width:72%;left:14%;top:51%;transform:translateY(-50%)}
+[data-front=classic] .front-sample{background:#fffefa}
+[data-front]:not([data-front=classic])>.front-pair .front-sample,
+html:not([data-front=classic]) .current-front .front-sample,.stage:not([data-front=classic]) .current-front .front-sample{
+  background:linear-gradient(#fffdf7a1,#fff9ed4f,#fffdf78a),var(--ivory-cloth) center/cover
+}
+.front-gallery button:not([data-front=classic]) .front-sample:after{
+  content:"";position:absolute;inset:3% 4%;border-radius:inherit;border:1px dashed #8c5d3459
+}
+.front-gallery [data-front]:is([data-front=patch],[data-front=garden],[data-front=gingham]) .pip,
+.embroidered .current-front .front-sample .pip{background:var(--applique) center/contain no-repeat}
+.front-gallery button:not([data-front=classic],[data-front=ivory]) .pip path,
+.embroidered .current-front .front-sample .pip path{visibility:hidden}
+.front-gallery [aria-pressed=true]{color:var(--gold)}
+.front-gallery [aria-pressed=true] .front-pair{outline:2px solid var(--gold);outline-offset:2px}
+.front-gallery [aria-pressed=true]:after{
+  content:"✓";position:absolute;top:-7px;right:-5px;display:grid;place-items:center;
+  width:24px;height:24px;border-radius:50%;color:#14333a;background:var(--gold);font-weight:bold
+}
+.current-front .front-sample{width:23px;height:32px;border-radius:4px}
+#panel #single-suit{width:fit-content;gap:14px;border:none;min-height:42px;margin:16px auto 0}
+/* Large print already uses one big suit on every number card. */
+.print #game:not([hidden]) + dialog #panel #single-suit{display:none}
+@media(max-width:610px) and (orientation:portrait){
+ .front-gallery{--cols:3;row-gap:18px}
+ .front-gallery button{font-size:clamp(13px,3.85vw,17px);gap:8px}
+ dialog[data-page=fronts] #panel{padding:20px 14px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ dialog[data-page=fronts]{width:min(94vw,244dvh)}
+ dialog[data-page=fronts] #panel{padding:13px 18px 9px}
+ dialog[data-page=fronts] #panel h2{margin-bottom:14px}
+ .front-gallery button{gap:7px}
+ #panel #single-suit{margin-top:6px}
+}

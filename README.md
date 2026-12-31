@@ -1,16 +1,16 @@
-# Card Games
+# Quilted Cards
 
-**[Download for AllMyStuff](https://github.com/mrjeeves/CardGames/releases/latest/download/CardGames.amsapp)** · **[Download offline HTML](https://github.com/mrjeeves/CardGames/releases/latest/download/CardGames.html)** · [Releases](https://github.com/mrjeeves/CardGames/releases)
+**[Download for AllMyStuff](https://github.com/mrjeeves/CardGames/releases/latest/download/QuiltedCards.amsapp)** · **[Download offline HTML](https://github.com/mrjeeves/CardGames/releases/latest/download/QuiltedCards.html)** · [Releases](https://github.com/mrjeeves/CardGames/releases)
 
 A card table for one or two players, with illustrated lessons for every game. Play **Texas Hold’em**, **Blackjack**, **Go Fish** and **Gin Rummy** with a friend, or play all six games solo, including **Klondike** and **Spider Solitaire**. All chips are for play.
 
-![Card Games on a landscape phone](preview.png)
+![Quilted Cards on a landscape phone](preview.png)
 
 ## Getting started
 
 Open the `.amsapp` in [AllMyStuff](https://github.com/mrjeeves/AllMyStuff) for multiplayer. Use the same game version on both devices. The standalone HTML works offline in a browser for solo games. Its saves belong to the browser and may depend on where you keep the file.
 
-Upgrading from **Game Room**? Choose **Update** for the existing installation. Card Games keeps the same `game.room` ID and the same save slots.
+Upgrading from **Card Games** or **Game Room**? Choose **Update** for the existing installation. Quilted Cards keeps the same `game.room` ID and the same save slots.
 
 ## At the table
 
@@ -19,7 +19,8 @@ Upgrading from **Game Room**? Choose **Update** for the existing installation. C
 - In **Klondike**, tap a face-up card to move it or drag a run to any point in its destination column. Turn off **Tap to move** to select a destination manually. **Restart** replays the same shuffle. **New deal** uses the selected rules.
 - Choose Draw One or Draw Three, one pass, three passes or unlimited passes, and winnable or random deals. Move the stock to the right, enable score or auto-finish, and adjust print size, suit colors and motion.
 - Hold’em offers different chip stacks and blinds. Blackjack allows a choice of dealer play on soft 17, double-down limits and starting chips. Set Gin’s target, knock limit and hand order, or Go Fish’s hand size, lucky-draw rule and ask confirmation. Computer opponents offer relaxed or regular play and three speeds.
-- Tap the cards icon for **Cards & table**. Choose from 12 embroidered backs and 12 classics. Keep the original table colors with **Auto**, choose green or blue felt, or browse eight quilts. Turn on **Quilted faces** for a stitched ivory finish. Plain faces are the default. These choices apply across all six games and do not change your opponent’s view.
+- Tap the cards icon for **Cards & table → Card front**. Choose **Patchwork**, **Wildflowers**, **Gingham**, **Ivory Quilt** or **Classic**. Each embroidered design includes [twelve distinct court portraits](courts.png). Switch off **One large suit on 2–10** for the traditional arrangement of suit marks. Large print always uses a single large suit.
+- New tables start with Patchwork fronts, Sewing backs and the Blue Web quilt. Choose from 24 backs, eight quilts, green or blue felt, or Auto for the original table colors. Tap **Restore quilted look** to return to the defaults. Your choices apply across all six games on this device. Friends keep their own designs.
 - **Spider Solitaire** starts with a winnable one-suit deal. Tap **New Game** to try two or four suits or change the difficulty. Move descending stacks of the same suit together. Tap **Hint** for help, and use the gear to change cards, table or controls. Spider and Klondike keep separate saves. The separate Spider Solitaire app has its own progress.
 - In AMS choose **Play together** and pick a friend, or host a room and share the number privately. Once connected, choose a game and tap **Invite friend**. Your friend taps **Join table**.
 - The inviting player deals the hand and validates moves. The other device gets its own view of the table. Play with people you trust. The dealer’s device knows the deck and both hands.

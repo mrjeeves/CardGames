@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const url=require('node:url').pathToFileURL(require('node:path').resolve('build/Card Games.html')).href;
+const url=require('node:url').pathToFileURL(require('node:path').resolve('build/Quilted Cards.html')).href;
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true,ignoreDefaultArgs:['--hide-scrollbars']});
  try{

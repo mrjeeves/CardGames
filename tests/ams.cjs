@@ -14,7 +14,7 @@ const room='const $state=x=>x,$derived=x=>x;$state.raw=$state;\n'+
  lib('game-mesh.svelte','GameMesh,meshFrame')+compile(source('app-room'));
 const neighbors=compile(source('fleet-apps').match(/export function neighbors[\s\S]*?\n\}/)[0]);
 const sandbox='const databaseScript="const amsDatabase={install(){}}",saveLimit=262144;\n'+compile(source('page-app').split('export type RoomRequest')[0]);
-const html=fs.readFileSync('build/Card Games.html','utf8');
+const html=fs.readFileSync('build/Quilted Cards.html','utf8');
 const loader=fs.readFileSync(path.join(root,'gui/src/bundle-loader.js'),'utf8');
 const doc=Function(sandbox+';return pageDocument')()('','[]',loader);
 const bootstrap=neighbors+'\n'+room+'\nwindow.startRoom = '+function(doc,host,app,html){

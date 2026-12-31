@@ -82,7 +82,7 @@ const spiderTable=createSpiderTable({
 const badge=()=>btn('together',icon('people')+'<span>'+(linked.ready()?'Friend connected':'Play together')+'</span>','together'+(linked.ready()?' online':''));
 function lobby(){
  app.className='lobby';applyDisplay();
- app.innerHTML='<header><div>'+styleButton()+sound()+ib('help','help','How to play')+'</div><div class="brand"><div class="crest"><i></i>'+Art.pip(0)+'<i></i></div><h1>Card Games</h1></div>'+badge()+'</header>'+
+ app.innerHTML='<header><div>'+styleButton()+sound()+ib('help','help','How to play')+'</div><div class="brand"><div class="crest"><i></i>'+Art.pip(0)+'<i></i></div><h1>Quilted Cards</h1></div>'+badge()+'</header>'+
  '<div id="shelf">'+G.games.map((g,i)=>{
   const resume=read(g);
   return '<button class="tile '+g+'" data-act="pick-'+g+'"><span class="rim"></span>'+art(g)+
@@ -114,7 +114,7 @@ function friends(g){
    popup('friends','Friend connected','<p>Choose a game to invite your friend.</p><div class="options">'+G.games.slice(0,4).map(k=>btn('invite-'+k,names[k])).join('')+'</div>');return;
  }
  const directions=window.ams?'<p>Open <b>Play together</b> in AMS and choose a friend. Or host a room and share the number privately.</p><p>Once connected, choose a game and tap <b>Invite friend</b>. Your friend can then join the table.</p><p>Use the same version on both devices. For a numbered room, use Back in AMS to save before switching devices.</p>':
- '<p>For multiplayer, open <b>Card Games</b> in AllMyStuff on both devices. Use <b>Play together</b> to connect with a friend.</p><p>This offline copy includes all six games for solo play.</p>';
+ '<p>For multiplayer, open <b>Quilted Cards</b> in AllMyStuff on both devices. Use <b>Play together</b> to connect with a friend.</p><p>This offline copy includes all six games for solo play.</p>';
  popup('friends','Play together',directions+btn('close','Got it','gold'));
 }
 function help(){
@@ -253,7 +253,7 @@ function tableView(){
    const n=bj?t.net[p]:0;
    status=bj?(n===0?'Push':n>0?'You win '+n:'You lose '+(-n)):t.winner===-1?'Tie':t.winner===p?'You win!':name+' wins';
    msg=esc(t.reason)+(hold?' · Pot '+G.sum(t.paid):bj&&!t.solo?' · Friend '+(t.net[q]>0?'+':'')+t.net[q]:kind==='fish'?' · '+t.books[p].length+' to '+t.books[q].length:'');
-   actions=btn('home','Card Games')+btn('again',G.matchOver(t)?'Play again':'Next deal','gold',linked.waiting());
+   actions=btn('home','Quilted Cards')+btn('again',G.matchOver(t)?'Play again':'Next deal','gold',linked.waiting());
  }else if(!mine){actions='<span class="thinking"><i></i><i></i><i></i></span>'}
  if(mode==='link'&&!linked.ready()){status='Reconnecting…';msg='Waiting for your friend to return';}
  app.className='play '+kind;applyDisplay();

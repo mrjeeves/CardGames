@@ -25,7 +25,7 @@ function soloView(){
  }).join('');
  spotK(12).title=s.stock.length+' left · Pass '+(s.pass||1)+(opts.limit?' of '+opts.limit:'');
  highlightK();
- if(K.won(s))popup('won','Beautifully played!','<p>You cleared all four suits in '+s.moves+' moves'+(option('score')?' with '+s.score+' points':'')+'.</p><div class="actions">'+btn('home','Card Games')+btn('start','New deal','gold')+'</div>');
+ if(K.won(s))popup('won','Beautifully played!','<p>You cleared all four suits in '+s.moves+' moves'+(option('score')?' with '+s.score+' points':'')+'.</p><div class="actions">'+btn('home','Quilted Cards')+btn('start','New deal','gold')+'</div>');
 }
 function highlightK(){
  for(const el of app.querySelectorAll('.chosen,.target,.hinted,.landing'))el.classList.remove('chosen','target','hinted','landing');
